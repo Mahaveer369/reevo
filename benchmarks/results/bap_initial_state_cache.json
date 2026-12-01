@@ -2823,7 +2823,7 @@
       "mean_improvement_vs_fifp_pct": 0.0,
       "mean_waiting_time_h": 621.07,
       "mean_berth_deviation_m": 5694.3,
-      "mean_runtime_ms": 43.61
+      "mean_runtime_ms": 42.0
     },
     {
       "solver": "grasp_lee2010",
@@ -2837,7 +2837,7 @@
       "mean_improvement_vs_fifp_pct": 32.65,
       "mean_waiting_time_h": 557.36,
       "mean_berth_deviation_m": 1117.9,
-      "mean_runtime_ms": 659.38
+      "mean_runtime_ms": 698.38
     },
     {
       "solver": "hma_xu2025",
@@ -2851,7 +2851,7 @@
       "mean_improvement_vs_fifp_pct": 33.97,
       "mean_waiting_time_h": 560.71,
       "mean_berth_deviation_m": 1145.0,
-      "mean_runtime_ms": 871.25
+      "mean_runtime_ms": 924.62
     },
     {
       "solver": "i2hcso_zou2025",
@@ -2865,7 +2865,7 @@
       "mean_improvement_vs_fifp_pct": 33.76,
       "mean_waiting_time_h": 547.29,
       "mean_berth_deviation_m": 1255.7,
-      "mean_runtime_ms": 1143.72
+      "mean_runtime_ms": 1195.18
     },
     {
       "solver": "alns_martin2024",
@@ -2879,7 +2879,7 @@
       "mean_improvement_vs_fifp_pct": 32.87,
       "mean_waiting_time_h": 529.07,
       "mean_berth_deviation_m": 1322.1,
-      "mean_runtime_ms": 937.42
+      "mean_runtime_ms": 985.32
     },
     {
       "solver": "reevo_ub_bb_chen2026",
@@ -2893,7 +2893,7 @@
       "mean_improvement_vs_fifp_pct": 31.38,
       "mean_waiting_time_h": 569.64,
       "mean_berth_deviation_m": 1229.3,
-      "mean_runtime_ms": 658.19
+      "mean_runtime_ms": 686.41
     },
     {
       "solver": "reevo_vrpagent_bap",
@@ -2907,7 +2907,7 @@
       "mean_improvement_vs_fifp_pct": 36.12,
       "mean_waiting_time_h": 538.64,
       "mean_berth_deviation_m": 942.1,
-      "mean_runtime_ms": 2568.33
+      "mean_runtime_ms": 2765.01
     }
   ],
   "detailed": [
@@ -2930,7 +2930,7 @@
       "total_service_time_h": 107.0,
       "total_berth_deviation_m": 1770.0,
       "makespan_h": 44.0,
-      "runtime_ms": 3.6,
+      "runtime_ms": 3.44,
       "feasible": true
     },
     {
@@ -2952,7 +2952,7 @@
       "total_service_time_h": 93.0,
       "total_berth_deviation_m": 595.0,
       "makespan_h": 39.5,
-      "runtime_ms": 59.11,
+      "runtime_ms": 56.93,
       "feasible": true
     },
     {
@@ -2974,7 +2974,7 @@
       "total_service_time_h": 91.5,
       "total_berth_deviation_m": 355.0,
       "makespan_h": 37.0,
-      "runtime_ms": 89.67,
+      "runtime_ms": 79.06,
       "feasible": true
     },
     {
@@ -2996,7 +2996,7 @@
       "total_service_time_h": 94.0,
       "total_berth_deviation_m": 630.0,
       "makespan_h": 40.5,
-      "runtime_ms": 92.58,
+      "runtime_ms": 91.45,
       "feasible": true
     },
     {
@@ -3018,7 +3018,7 @@
       "total_service_time_h": 94.5,
       "total_berth_deviation_m": 895.0,
       "makespan_h": 43.0,
-      "runtime_ms": 67.65,
+      "runtime_ms": 55.16,
       "feasible": true
     },
     {
@@ -3040,7 +3040,7 @@
       "total_service_time_h": 94.5,
       "total_berth_deviation_m": 895.0,
       "makespan_h": 43.0,
-      "runtime_ms": 47.77,
+      "runtime_ms": 46.31,
       "feasible": true
     },
     {
@@ -3062,7 +3062,7 @@
       "total_service_time_h": 92.5,
       "total_berth_deviation_m": 485.0,
       "makespan_h": 34.5,
-      "runtime_ms": 214.52,
+      "runtime_ms": 189.94,
       "feasible": true
     },
     {
@@ -3084,7 +3084,7 @@
       "total_service_time_h": 322.0,
       "total_berth_deviation_m": 4570.0,
       "makespan_h": 104.0,
-      "runtime_ms": 12.68,
+      "runtime_ms": 11.5,
       "feasible": true
     },
     {
@@ -3106,7 +3106,7 @@
       "total_service_time_h": 263.5,
       "total_berth_deviation_m": 820.0,
       "makespan_h": 97.5,
-      "runtime_ms": 216.05,
+      "runtime_ms": 213.13,
       "feasible": true
     },
     {
@@ -3128,7 +3128,7 @@
       "total_service_time_h": 263.5,
       "total_berth_deviation_m": 820.0,
       "makespan_h": 97.5,
-      "runtime_ms": 284.1,
+      "runtime_ms": 276.18,
       "feasible": true
     },
     {
@@ -3150,7 +3150,7 @@
       "total_service_time_h": 272.5,
       "total_berth_deviation_m": 1430.0,
       "makespan_h": 87.5,
-      "runtime_ms": 367.32,
+      "runtime_ms": 369.37,
       "feasible": true
     },
     {
@@ -3172,7 +3172,7 @@
       "total_service_time_h": 263.5,
       "total_berth_deviation_m": 820.0,
       "makespan_h": 97.5,
-      "runtime_ms": 310.19,
+      "runtime_ms": 289.06,
       "feasible": true
     },
     {
@@ -3194,7 +3194,7 @@
       "total_service_time_h": 263.5,
       "total_berth_deviation_m": 820.0,
       "makespan_h": 97.0,
-      "runtime_ms": 245.19,
+      "runtime_ms": 193.03,
       "feasible": true
     },
     {
@@ -3216,7 +3216,7 @@
       "total_service_time_h": 263.5,
       "total_berth_deviation_m": 820.0,
       "makespan_h": 97.0,
-      "runtime_ms": 760.29,
+      "runtime_ms": 748.92,
       "feasible": true
     },
     {
@@ -3238,7 +3238,7 @@
       "total_service_time_h": 499.5,
       "total_berth_deviation_m": 7750.0,
       "makespan_h": 157.5,
-      "runtime_ms": 28.07,
+      "runtime_ms": 28.64,
       "feasible": true
     },
     {
@@ -3260,7 +3260,7 @@
       "total_service_time_h": 420.5,
       "total_berth_deviation_m": 2970.0,
       "makespan_h": 129.0,
-      "runtime_ms": 552.43,
+      "runtime_ms": 576.79,
       "feasible": true
     },
     {
@@ -3282,7 +3282,7 @@
       "total_service_time_h": 420.5,
       "total_berth_deviation_m": 2980.0,
       "makespan_h": 134.5,
-      "runtime_ms": 728.37,
+      "runtime_ms": 737.93,
       "feasible": true
     },
     {
@@ -3304,7 +3304,7 @@
       "total_service_time_h": 420.5,
       "total_berth_deviation_m": 2970.0,
       "makespan_h": 129.0,
-      "runtime_ms": 953.06,
+      "runtime_ms": 998.83,
       "feasible": true
     },
     {
@@ -3326,7 +3326,7 @@
       "total_service_time_h": 415.5,
       "total_berth_deviation_m": 2540.0,
       "makespan_h": 146.0,
-      "runtime_ms": 560.45,
+      "runtime_ms": 585.1,
       "feasible": true
     },
     {
@@ -3348,7 +3348,7 @@
       "total_service_time_h": 420.5,
       "total_berth_deviation_m": 2970.0,
       "makespan_h": 129.0,
-      "runtime_ms": 528.18,
+      "runtime_ms": 551.14,
       "feasible": true
     },
     {
@@ -3370,7 +3370,7 @@
       "total_service_time_h": 411.0,
       "total_berth_deviation_m": 2230.0,
       "makespan_h": 140.0,
-      "runtime_ms": 1796.45,
+      "runtime_ms": 1734.4,
       "feasible": true
     },
     {
@@ -3392,7 +3392,7 @@
       "total_service_time_h": 167.0,
       "total_berth_deviation_m": 3490.0,
       "makespan_h": 48.0,
-      "runtime_ms": 26.79,
+      "runtime_ms": 27.31,
       "feasible": true
     },
     {
@@ -3414,7 +3414,7 @@
       "total_service_time_h": 143.0,
       "total_berth_deviation_m": 270.0,
       "makespan_h": 48.0,
-      "runtime_ms": 371.91,
+      "runtime_ms": 390.29,
       "feasible": true
     },
     {
@@ -3436,7 +3436,7 @@
       "total_service_time_h": 143.0,
       "total_berth_deviation_m": 270.0,
       "makespan_h": 48.0,
-      "runtime_ms": 488.84,
+      "runtime_ms": 511.7,
       "feasible": true
     },
     {
@@ -3458,7 +3458,7 @@
       "total_service_time_h": 143.0,
       "total_berth_deviation_m": 270.0,
       "makespan_h": 48.0,
-      "runtime_ms": 641.3,
+      "runtime_ms": 679.33,
       "feasible": true
     },
     {
@@ -3480,7 +3480,7 @@
       "total_service_time_h": 144.0,
       "total_berth_deviation_m": 280.0,
       "makespan_h": 50.0,
-      "runtime_ms": 467.69,
+      "runtime_ms": 495.57,
       "feasible": true
     },
     {
@@ -3502,7 +3502,7 @@
       "total_service_time_h": 143.0,
       "total_berth_deviation_m": 270.0,
       "makespan_h": 48.0,
-      "runtime_ms": 305.98,
+      "runtime_ms": 320.49,
       "feasible": true
     },
     {
@@ -3524,7 +3524,7 @@
       "total_service_time_h": 145.0,
       "total_berth_deviation_m": 340.0,
       "makespan_h": 51.0,
-      "runtime_ms": 1447.02,
+      "runtime_ms": 1516.13,
       "feasible": true
     },
     {
@@ -3546,7 +3546,7 @@
       "total_service_time_h": 283.0,
       "total_berth_deviation_m": 7430.0,
       "makespan_h": 71.0,
-      "runtime_ms": 63.17,
+      "runtime_ms": 65.17,
       "feasible": true
     },
     {
@@ -3568,7 +3568,7 @@
       "total_service_time_h": 233.0,
       "total_berth_deviation_m": 1060.0,
       "makespan_h": 84.0,
-      "runtime_ms": 1132.35,
+      "runtime_ms": 1169.5,
       "feasible": true
     },
     {
@@ -3590,7 +3590,7 @@
       "total_service_time_h": 234.0,
       "total_berth_deviation_m": 1040.0,
       "makespan_h": 84.0,
-      "runtime_ms": 1464.26,
+      "runtime_ms": 1621.29,
       "feasible": true
     },
     {
@@ -3612,7 +3612,7 @@
       "total_service_time_h": 230.0,
       "total_berth_deviation_m": 890.0,
       "makespan_h": 85.0,
-      "runtime_ms": 1960.75,
+      "runtime_ms": 1979.89,
       "feasible": true
     },
     {
@@ -3634,7 +3634,7 @@
       "total_service_time_h": 237.0,
       "total_berth_deviation_m": 1870.0,
       "makespan_h": 77.0,
-      "runtime_ms": 1185.04,
+      "runtime_ms": 1146.72,
       "feasible": true
     },
     {
@@ -3656,7 +3656,7 @@
       "total_service_time_h": 233.0,
       "total_berth_deviation_m": 1060.0,
       "makespan_h": 84.0,
-      "runtime_ms": 1005.18,
+      "runtime_ms": 1051.92,
       "feasible": true
     },
     {
@@ -3678,7 +3678,7 @@
       "total_service_time_h": 230.0,
       "total_berth_deviation_m": 890.0,
       "makespan_h": 85.0,
-      "runtime_ms": 3717.89,
+      "runtime_ms": 4005.75,
       "feasible": true
     },
     {
@@ -3700,7 +3700,7 @@
       "total_service_time_h": 379.0,
       "total_berth_deviation_m": 9920.0,
       "makespan_h": 84.0,
-      "runtime_ms": 153.08,
+      "runtime_ms": 138.83,
       "feasible": true
     },
     {
@@ -3722,7 +3722,7 @@
       "total_service_time_h": 313.0,
       "total_berth_deviation_m": 1250.0,
       "makespan_h": 94.0,
-      "runtime_ms": 1958.28,
+      "runtime_ms": 2117.33,
       "feasible": true
     },
     {
@@ -3744,7 +3744,7 @@
       "total_service_time_h": 310.0,
       "total_berth_deviation_m": 1190.0,
       "makespan_h": 86.0,
-      "runtime_ms": 2722.67,
+      "runtime_ms": 2900.5,
       "feasible": true
     },
     {
@@ -3766,7 +3766,7 @@
       "total_service_time_h": 313.0,
       "total_berth_deviation_m": 1600.0,
       "makespan_h": 88.0,
-      "runtime_ms": 3431.51,
+      "runtime_ms": 3651.84,
       "feasible": true
     },
     {
@@ -3788,7 +3788,7 @@
       "total_service_time_h": 314.0,
       "total_berth_deviation_m": 1490.0,
       "makespan_h": 85.0,
-      "runtime_ms": 3670.29,
+      "runtime_ms": 4009.04,
       "feasible": true
     },
     {
@@ -3810,7 +3810,7 @@
       "total_service_time_h": 316.0,
       "total_berth_deviation_m": 1500.0,
       "makespan_h": 91.0,
-      "runtime_ms": 2125.21,
+      "runtime_ms": 2283.24,
       "feasible": true
     },
     {
@@ -3832,7 +3832,7 @@
       "total_service_time_h": 311.0,
       "total_berth_deviation_m": 960.0,
       "makespan_h": 91.0,
-      "runtime_ms": 8880.36,
+      "runtime_ms": 9943.86,
       "feasible": true
     },
     {
@@ -3854,7 +3854,7 @@
       "total_service_time_h": 334.5,
       "total_berth_deviation_m": 4930.0,
       "makespan_h": 97.5,
-      "runtime_ms": 17.91,
+      "runtime_ms": 19.12,
       "feasible": true
     },
     {
@@ -3876,7 +3876,7 @@
       "total_service_time_h": 256.5,
       "total_berth_deviation_m": 860.0,
       "makespan_h": 98.0,
-      "runtime_ms": 325.55,
+      "runtime_ms": 364.7,
       "feasible": true
     },
     {
@@ -3898,7 +3898,7 @@
       "total_service_time_h": 268.0,
       "total_berth_deviation_m": 1360.0,
       "makespan_h": 88.0,
-      "runtime_ms": 320.82,
+      "runtime_ms": 345.68,
       "feasible": true
     },
     {
@@ -3920,7 +3920,7 @@
       "total_service_time_h": 262.0,
       "total_berth_deviation_m": 1000.0,
       "makespan_h": 86.5,
-      "runtime_ms": 559.54,
+      "runtime_ms": 595.55,
       "feasible": true
     },
     {
@@ -3942,7 +3942,7 @@
       "total_service_time_h": 268.0,
       "total_berth_deviation_m": 1360.0,
       "makespan_h": 88.0,
-      "runtime_ms": 300.66,
+      "runtime_ms": 316.6,
       "feasible": true
     },
     {
@@ -3964,7 +3964,7 @@
       "total_service_time_h": 262.5,
       "total_berth_deviation_m": 1090.0,
       "makespan_h": 92.5,
-      "runtime_ms": 349.79,
+      "runtime_ms": 358.71,
       "feasible": true
     },
     {
@@ -3986,7 +3986,7 @@
       "total_service_time_h": 258.0,
       "total_berth_deviation_m": 870.0,
       "makespan_h": 94.0,
-      "runtime_ms": 1161.78,
+      "runtime_ms": 1216.04,
       "feasible": true
     }
   ],
@@ -4018,7 +4018,7 @@
           "makespan": 44.0,
           "lower_bound": 118.09,
           "optimality_gap_pct": 92.133,
-          "runtime_ms": 5.043,
+          "runtime_ms": 5.386,
           "avg_replan_berth_shift_m": 0.0,
           "num_triggers": 1,
           "stages": [
@@ -4041,7 +4041,7 @@
           "makespan": 36.0,
           "lower_bound": 118.09,
           "optimality_gap_pct": 44.746,
-          "runtime_ms": 44.344,
+          "runtime_ms": 48.778,
           "avg_replan_berth_shift_m": 0.0,
           "num_triggers": 3,
           "stages": [
@@ -4078,7 +4078,7 @@
           "makespan": 37.0,
           "lower_bound": 118.09,
           "optimality_gap_pct": 41.629,
-          "runtime_ms": 49.139,
+          "runtime_ms": 52.755,
           "avg_replan_berth_shift_m": 17.5,
           "num_triggers": 6,
           "stages": [
@@ -4136,7 +4136,7 @@
           "makespan": 37.0,
           "lower_bound": 118.09,
           "optimality_gap_pct": 41.629,
-          "runtime_ms": 85.119,
+          "runtime_ms": 88.204,
           "avg_replan_berth_shift_m": 17.5,
           "num_triggers": 6,
           "stages": [
@@ -4217,7 +4217,7 @@
           "makespan": 104.0,
           "lower_bound": 380.985,
           "optimality_gap_pct": 284.882,
-          "runtime_ms": 17.277,
+          "runtime_ms": 17.659,
           "avg_replan_berth_shift_m": 0.0,
           "num_triggers": 1,
           "stages": [
@@ -4240,7 +4240,7 @@
           "makespan": 97.5,
           "lower_bound": 380.985,
           "optimality_gap_pct": 185.267,
-          "runtime_ms": 462.166,
+          "runtime_ms": 483.196,
           "avg_replan_berth_shift_m": 41.75,
           "num_triggers": 4,
           "stages": [
@@ -4284,7 +4284,7 @@
           "makespan": 97.0,
           "lower_bound": 380.985,
           "optimality_gap_pct": 189.642,
-          "runtime_ms": 711.787,
+          "runtime_ms": 728.139,
           "avg_replan_berth_shift_m": 18.19,
           "num_triggers": 7,
           "stages": [
@@ -4349,7 +4349,7 @@
           "makespan": 97.0,
           "lower_bound": 380.985,
           "optimality_gap_pct": 189.642,
-          "runtime_ms": 1059.633,
+          "runtime_ms": 1092.624,
           "avg_replan_berth_shift_m": 13.51,
           "num_triggers": 7,
           "stages": [
@@ -4435,7 +4435,7 @@
           "makespan": 48.0,
           "lower_bound": 366.2,
           "optimality_gap_pct": 1683.206,
-          "runtime_ms": 34.481,
+          "runtime_ms": 36.541,
           "avg_replan_berth_shift_m": 0.0,
           "num_triggers": 1,
           "stages": [
@@ -4458,7 +4458,7 @@
           "makespan": 50.0,
           "lower_bound": 366.2,
           "optimality_gap_pct": 750.847,
-          "runtime_ms": 776.272,
+          "runtime_ms": 818.538,
           "avg_replan_berth_shift_m": 0.0,
           "num_triggers": 4,
           "stages": [
@@ -4502,7 +4502,7 @@
           "makespan": 49.0,
           "lower_bound": 366.2,
           "optimality_gap_pct": 856.636,
-          "runtime_ms": 1084.915,
+          "runtime_ms": 1178.005,
           "avg_replan_berth_shift_m": 6.13,
           "num_triggers": 6,
           "stages": [
@@ -4560,7 +4560,7 @@
           "makespan": 52.0,
           "lower_bound": 366.2,
           "optimality_gap_pct": 765.756,
-          "runtime_ms": 1344.016,
+          "runtime_ms": 1373.042,
           "avg_replan_berth_shift_m": 2.0,
           "num_triggers": 6,
           "stages": [
@@ -4944,7 +4944,7 @@
       "makespan": 48.0,
       "lower_bound": 366.2,
       "optimality_gap_pct": 1683.206,
-      "runtime_ms": 26.79,
+      "runtime_ms": 27.314,
       "feasible": true,
       "violations": [],
       "scheduled_vessels": [
@@ -5387,7 +5387,7 @@
       "makespan": 48.0,
       "lower_bound": 366.2,
       "optimality_gap_pct": 838.749,
-      "runtime_ms": 488.842,
+      "runtime_ms": 511.704,
       "feasible": true,
       "violations": [],
       "scheduled_vessels": [
@@ -5806,7 +5806,7 @@
       "makespan": 51.0,
       "lower_bound": 366.2,
       "optimality_gap_pct": 772.419,
-      "runtime_ms": 1447.023,
+      "runtime_ms": 1516.128,
       "feasible": true,
       "violations": [],
       "scheduled_vessels": [
@@ -6230,7 +6230,7 @@
         "makespan": 44.0,
         "lower_bound": 118.09,
         "optimality_gap_pct": 92.133,
-        "runtime_ms": 3.604,
+        "runtime_ms": 3.437,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -6482,7 +6482,7 @@
         "makespan": 39.5,
         "lower_bound": 118.09,
         "optimality_gap_pct": 62.325,
-        "runtime_ms": 59.11,
+        "runtime_ms": 56.93,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -6720,7 +6720,7 @@
         "makespan": 37.0,
         "lower_bound": 118.09,
         "optimality_gap_pct": 41.121,
-        "runtime_ms": 89.665,
+        "runtime_ms": 79.06,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -6957,7 +6957,7 @@
         "makespan": 40.5,
         "lower_bound": 118.09,
         "optimality_gap_pct": 60.005,
-        "runtime_ms": 92.585,
+        "runtime_ms": 91.454,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -7196,7 +7196,7 @@
         "makespan": 43.0,
         "lower_bound": 118.09,
         "optimality_gap_pct": 67.389,
-        "runtime_ms": 67.646,
+        "runtime_ms": 55.159,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -7436,7 +7436,7 @@
         "makespan": 43.0,
         "lower_bound": 118.09,
         "optimality_gap_pct": 67.389,
-        "runtime_ms": 47.769,
+        "runtime_ms": 46.313,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -7676,7 +7676,7 @@
         "makespan": 34.5,
         "lower_bound": 118.09,
         "optimality_gap_pct": 39.978,
-        "runtime_ms": 214.517,
+        "runtime_ms": 189.94,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -7915,7 +7915,7 @@
         "makespan": 104.0,
         "lower_bound": 380.985,
         "optimality_gap_pct": 284.882,
-        "runtime_ms": 12.682,
+        "runtime_ms": 11.498,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -8514,7 +8514,7 @@
         "makespan": 97.5,
         "lower_bound": 380.985,
         "optimality_gap_pct": 189.869,
-        "runtime_ms": 216.048,
+        "runtime_ms": 213.127,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -9054,7 +9054,7 @@
         "makespan": 97.5,
         "lower_bound": 380.985,
         "optimality_gap_pct": 189.869,
-        "runtime_ms": 284.098,
+        "runtime_ms": 276.175,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -9594,7 +9594,7 @@
         "makespan": 87.5,
         "lower_bound": 380.985,
         "optimality_gap_pct": 188.151,
-        "runtime_ms": 367.325,
+        "runtime_ms": 369.37,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -10144,7 +10144,7 @@
         "makespan": 97.5,
         "lower_bound": 380.985,
         "optimality_gap_pct": 189.869,
-        "runtime_ms": 310.195,
+        "runtime_ms": 289.057,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -10684,7 +10684,7 @@
         "makespan": 97.0,
         "lower_bound": 380.985,
         "optimality_gap_pct": 189.642,
-        "runtime_ms": 245.186,
+        "runtime_ms": 193.027,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -11223,7 +11223,7 @@
         "makespan": 97.0,
         "lower_bound": 380.985,
         "optimality_gap_pct": 189.642,
-        "runtime_ms": 760.295,
+        "runtime_ms": 748.925,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -11764,7 +11764,7 @@
         "makespan": 157.5,
         "lower_bound": 580.87,
         "optimality_gap_pct": 478.664,
-        "runtime_ms": 28.067,
+        "runtime_ms": 28.638,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -12674,7 +12674,7 @@
         "makespan": 129.0,
         "lower_bound": 580.87,
         "optimality_gap_pct": 346.509,
-        "runtime_ms": 552.428,
+        "runtime_ms": 576.787,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -13499,7 +13499,7 @@
         "makespan": 134.5,
         "lower_bound": 580.87,
         "optimality_gap_pct": 362.03,
-        "runtime_ms": 728.371,
+        "runtime_ms": 737.935,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -14324,7 +14324,7 @@
         "makespan": 129.0,
         "lower_bound": 580.87,
         "optimality_gap_pct": 346.509,
-        "runtime_ms": 953.061,
+        "runtime_ms": 998.825,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -15149,7 +15149,7 @@
         "makespan": 146.0,
         "lower_bound": 580.87,
         "optimality_gap_pct": 344.466,
-        "runtime_ms": 560.448,
+        "runtime_ms": 585.099,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -15971,7 +15971,7 @@
         "makespan": 129.0,
         "lower_bound": 580.87,
         "optimality_gap_pct": 346.509,
-        "runtime_ms": 528.176,
+        "runtime_ms": 551.141,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -16796,7 +16796,7 @@
         "makespan": 140.0,
         "lower_bound": 580.87,
         "optimality_gap_pct": 336.548,
-        "runtime_ms": 1796.451,
+        "runtime_ms": 1734.397,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -17616,7 +17616,7 @@
         "makespan": 48.0,
         "lower_bound": 366.2,
         "optimality_gap_pct": 1683.206,
-        "runtime_ms": 26.79,
+        "runtime_ms": 27.314,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -18059,7 +18059,7 @@
         "makespan": 48.0,
         "lower_bound": 366.2,
         "optimality_gap_pct": 838.749,
-        "runtime_ms": 371.913,
+        "runtime_ms": 390.294,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -18478,7 +18478,7 @@
         "makespan": 48.0,
         "lower_bound": 366.2,
         "optimality_gap_pct": 838.749,
-        "runtime_ms": 488.842,
+        "runtime_ms": 511.704,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -18897,7 +18897,7 @@
         "makespan": 48.0,
         "lower_bound": 366.2,
         "optimality_gap_pct": 838.749,
-        "runtime_ms": 641.304,
+        "runtime_ms": 679.328,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -19316,7 +19316,7 @@
         "makespan": 50.0,
         "lower_bound": 366.2,
         "optimality_gap_pct": 827.717,
-        "runtime_ms": 467.693,
+        "runtime_ms": 495.566,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -19736,7 +19736,7 @@
         "makespan": 48.0,
         "lower_bound": 366.2,
         "optimality_gap_pct": 838.749,
-        "runtime_ms": 305.976,
+        "runtime_ms": 320.492,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -20155,7 +20155,7 @@
         "makespan": 51.0,
         "lower_bound": 366.2,
         "optimality_gap_pct": 772.419,
-        "runtime_ms": 1447.023,
+        "runtime_ms": 1516.128,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -20578,7 +20578,7 @@
         "makespan": 71.0,
         "lower_bound": 567.9,
         "optimality_gap_pct": 2431.784,
-        "runtime_ms": 63.171,
+        "runtime_ms": 65.174,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -21267,7 +21267,7 @@
         "makespan": 84.0,
         "lower_bound": 567.9,
         "optimality_gap_pct": 1315.496,
-        "runtime_ms": 1132.347,
+        "runtime_ms": 1169.5,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -21906,7 +21906,7 @@
         "makespan": 84.0,
         "lower_bound": 567.9,
         "optimality_gap_pct": 1290.755,
-        "runtime_ms": 1464.26,
+        "runtime_ms": 1621.291,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -22546,7 +22546,7 @@
         "makespan": 85.0,
         "lower_bound": 567.9,
         "optimality_gap_pct": 1267.23,
-        "runtime_ms": 1960.754,
+        "runtime_ms": 1979.891,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -23182,7 +23182,7 @@
         "makespan": 77.0,
         "lower_bound": 567.9,
         "optimality_gap_pct": 1209.878,
-        "runtime_ms": 1185.041,
+        "runtime_ms": 1146.716,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -23825,7 +23825,7 @@
         "makespan": 84.0,
         "lower_bound": 567.9,
         "optimality_gap_pct": 1315.496,
-        "runtime_ms": 1005.176,
+        "runtime_ms": 1051.916,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -24464,7 +24464,7 @@
         "makespan": 85.0,
         "lower_bound": 567.9,
         "optimality_gap_pct": 1267.23,
-        "runtime_ms": 3717.886,
+        "runtime_ms": 4005.751,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -25102,7 +25102,7 @@
         "makespan": 84.0,
         "lower_bound": 800.8,
         "optimality_gap_pct": 3118.057,
-        "runtime_ms": 153.076,
+        "runtime_ms": 138.826,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -26017,7 +26017,7 @@
         "makespan": 94.0,
         "lower_bound": 800.8,
         "optimality_gap_pct": 1661.738,
-        "runtime_ms": 1958.282,
+        "runtime_ms": 2117.327,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -26866,7 +26866,7 @@
         "makespan": 86.0,
         "lower_bound": 800.8,
         "optimality_gap_pct": 1603.409,
-        "runtime_ms": 2722.667,
+        "runtime_ms": 2900.498,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -27712,7 +27712,7 @@
         "makespan": 88.0,
         "lower_bound": 800.8,
         "optimality_gap_pct": 1674.963,
-        "runtime_ms": 3431.512,
+        "runtime_ms": 3651.838,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -28561,7 +28561,7 @@
         "makespan": 85.0,
         "lower_bound": 800.8,
         "optimality_gap_pct": 1631.406,
-        "runtime_ms": 3670.293,
+        "runtime_ms": 4009.039,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -29411,7 +29411,7 @@
         "makespan": 91.0,
         "lower_bound": 800.8,
         "optimality_gap_pct": 1798.164,
-        "runtime_ms": 2125.208,
+        "runtime_ms": 2283.238,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -30263,7 +30263,7 @@
         "makespan": 91.0,
         "lower_bound": 800.8,
         "optimality_gap_pct": 1618.956,
-        "runtime_ms": 8880.365,
+        "runtime_ms": 9943.862,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -31112,7 +31112,7 @@
         "makespan": 97.5,
         "lower_bound": 510.525,
         "optimality_gap_pct": 561.953,
-        "runtime_ms": 17.906,
+        "runtime_ms": 19.119,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -31786,7 +31786,7 @@
         "makespan": 98.0,
         "lower_bound": 510.525,
         "optimality_gap_pct": 371.111,
-        "runtime_ms": 325.55,
+        "runtime_ms": 364.7,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -32382,7 +32382,7 @@
         "makespan": 88.0,
         "lower_bound": 510.525,
         "optimality_gap_pct": 384.019,
-        "runtime_ms": 320.818,
+        "runtime_ms": 345.678,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -32991,7 +32991,7 @@
         "makespan": 86.5,
         "lower_bound": 510.525,
         "optimality_gap_pct": 340.806,
-        "runtime_ms": 559.54,
+        "runtime_ms": 595.546,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -33593,7 +33593,7 @@
         "makespan": 88.0,
         "lower_bound": 510.525,
         "optimality_gap_pct": 384.019,
-        "runtime_ms": 300.66,
+        "runtime_ms": 316.603,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -34202,7 +34202,7 @@
         "makespan": 92.5,
         "lower_bound": 510.525,
         "optimality_gap_pct": 385.145,
-        "runtime_ms": 349.785,
+        "runtime_ms": 358.707,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
@@ -34806,7 +34806,7 @@
         "makespan": 94.0,
         "lower_bound": 510.525,
         "optimality_gap_pct": 345.145,
-        "runtime_ms": 1161.782,
+        "runtime_ms": 1216.038,
         "feasible": true,
         "violations": [],
         "scheduled_vessels": [
