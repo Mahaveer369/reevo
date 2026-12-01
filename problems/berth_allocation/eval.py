@@ -149,11 +149,29 @@ def evaluate_custom_bap_heuristic(
         2,
     )
 
+    code_lines = len(
+        [
+            line
+            for line in code_str.splitlines()
+            if line.strip() and not line.strip().startswith("#")
+        ]
+    )
+
     return {
         "instance_name": instance.name,
         "instance_title": instance.title,
-        "lower_bound": instance.to_dict(),
+        "lower_bound": round(full_sched.lower_bound, 4),
+        "code_lines": code_lines,
+        "runtime_engine": "python3-live",
+        "instance_meta": instance.to_dict(),
         "fifp_baseline_objective": fifp_sched.total_objective,
+        "fifp_baseline": {
+            "total_objective": fifp_sched.total_objective,
+            "total_waiting_time": fifp_sched.total_waiting_time,
+            "total_service_time": fifp_sched.total_service_time,
+            "total_berth_deviation": fifp_sched.total_berth_deviation,
+            "feasible": fifp_sched.feasible,
+        },
         "custom_direct": {
             "total_objective": direct_sched.total_objective,
             "total_waiting_time": direct_sched.total_waiting_time,

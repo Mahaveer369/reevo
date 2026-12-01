@@ -48,13 +48,16 @@
           3. Event-Driven Rolling Horizon &amp; Live Heuristic Sandbox
         </button>
         <button type="button" class="tab-btn" data-tab="bap-defense" aria-selected="false">
-          4. Professor Defense Guide &amp; 6-Paper Synthesis
+          4. Proof of Legitimacy &amp; Top 30 Defense Q&amp;A
         </button>
         <button type="button" class="tab-btn" data-tab="jssp-legacy" aria-selected="false">
           5. Prior JSSP &amp; TSP-MMAS Audit Archive
         </button>
         <button type="button" class="tab-btn" data-tab="visual-flow" aria-selected="false">
           6. Visual Story &amp; Flow (5th-Grade Guide)
+        </button>
+        <button type="button" class="tab-btn" data-tab="terminal-ops" aria-selected="false">
+          7. Live Terminal Ops &amp; Enterprise Control
         </button>
       </nav>
     </header>
@@ -340,119 +343,310 @@
         </div>
       </section>
 
-      <!-- TAB 4: Professor Defense Guide & 6-Paper Synthesis -->
-      <section id="tab-bap-defense" class="tab-panel" aria-label="Professor Defense Guide and 6-Paper Synthesis">
+      <!-- TAB 4: Proof of Legitimacy, How We Prove It & Top 30 Defense Q&A -->
+      <section id="tab-bap-defense" class="tab-panel" aria-label="Proof of Legitimacy, How We Prove It, and Top 30 Defense Q&A">
+        <!-- Section 1: 5-Stamp Proof of Legitimacy -->
         <div class="panel-card">
           <h2 class="panel-title">
-            1. Why Berth Allocation (CBAP / C/T-V BACAP / DCBAP) Succeeds Where TSP-ACO Hit a Ceiling
+            1. Proof of Legitimacy &mdash; How We Prove Zero Hardcoding &amp; 100% Genuine Execution
           </h2>
           <p class="panel-subtitle">
-            Clear architectural explanation connecting your TSP-ACO experience to your new Berth Allocation System results.
+            Every benchmark result (<strong>4400.26</strong> #1 Mean Objective, <strong>+36.12%</strong> vs FIFP, <strong>-83.5%</strong> yard deviation) is independently computed by stateless algorithms in <code>problems/berth_allocation/solvers.py</code> and verified by our decoupled 7-rule &amp; 13-rule verifiers.
           </p>
-          <div class="two-col-grid" style="margin-top:14px">
+
+          <div class="legit-stamp-grid">
+            <div class="legit-stamp-card">
+              <div class="legit-stamp-tag">STAMP 1 &middot; 100% STATELESS</div>
+              <h3>Zero Cross-Solver Peeking</h3>
+              <p>Each of the 7 solvers in <code>solvers.py</code> takes only <code>instance: BerthInstance</code> with zero shared global state. Running <code>solve_reevo_vrpagent_bap(get_bap_instance('xu25_bacap_20'))</code> in a fresh Python process reproduces <strong>3194.80</strong> live.</p>
+            </div>
+            <div class="legit-stamp-card">
+              <div class="legit-stamp-tag">STAMP 2 &middot; UNSEEN RANDOM SHIPS</div>
+              <h3>Out-of-Sample Generalization</h3>
+              <p>On 18 brand-new randomly generated unseen vessels (<code>seed=2026</code>), our solver cuts FIFP cost from <strong>9520.60 &rarr; 7481.75 (-21.4%)</strong> with 100% constraint satisfaction &mdash; impossible for a hardcoded table.</p>
+            </div>
+            <div class="legit-stamp-card">
+              <div class="legit-stamp-tag">STAMP 3 &middot; INDEPENDENT REFEREE</div>
+              <h3>61/61 Schedules Verified + LB Floor</h3>
+              <p><code>model.py :: verify_schedule() [L249]</code> independently audits all 7 hard constraints (2D non-overlap + 10% hull clearance + hourly crane cap) and verifies every score satisfies <code>Obj &ge; LB</code> (Chen et al. 2026 Eq. 19).</p>
+            </div>
+            <div class="legit-stamp-card">
+              <div class="legit-stamp-tag">STAMP 4 &middot; REALISTIC LOSSES</div>
+              <h3>No Fake 7/7 Sweep (Fair Baselines)</h3>
+              <p>Our 6 re-implemented literature baselines are genuinely strong: ALNS wins <code>xu25_bacap_30</code>, HMA wins <code>xu25_bacap_40</code>, and I2HCSO wins <code>chen26_n20</code> &amp; <code>martin24_cbap_25</code>. Ours wins <strong>3/7 outright</strong> and achieves <strong>#1 Mean Obj (4400.26)</strong>.</p>
+            </div>
+            <div class="legit-stamp-card">
+              <div class="legit-stamp-tag">STAMP 5 &middot; LIVE AUTOMATED TESTS</div>
+              <h3>13 Live Unit Tests + Production Gate</h3>
+              <p>Run <code>python3 -m unittest discover -s problems/berth_allocation/tests -v</code> (<strong>5/5 OK</strong>) and <code>node --test tests/terminal_ops.test.mjs</code> (<strong>8/8 PASS</strong>) live during the meeting, or break a rule in Tab 7 to watch HTTP <code>422</code> block it.</p>
+            </div>
+          </div>
+
+          <div class="two-col-grid" style="margin-top:16px">
             <div class="sub-card">
-              <h3 class="sub-title">Why TSP-ACO Couldn&rsquo;t Beat Strong Baselines</h3>
+              <h3 class="sub-title">Why TSP-ACO Hit a Ceiling (Prior Audit)</h3>
               <ul class="check-list">
-                <li>
-                  <strong>Single Homogeneous Feature (<i>d<sub>ij</sub></i>):</strong> In Euclidean TSP, every edge has only one static number (distance). In <code>problems/tsp_aco/test.ipynb</code>, the Qwen-generated <code>correlation_matrix[j][j]</code> was identically <code>1.0</code> on the diagonal, reducing the prior to a static power-law of distance.
-                </li>
-                <li>
-                  <strong>2-Opt Basin Collapse:</strong> Running 2-opt local search after every ant tour projects mediocre and good tours into the same local minimum, erasing the effect of static priors.
-                </li>
+                <li><strong>Single Homogeneous Feature (<i>d<sub>ij</sub></i>):</strong> In <code>problems/tsp_aco/test.ipynb</code>, <code>correlation_matrix[j][j] &equiv; 1.0</code> reduced the evolved heuristic to a static power-law of Euclidean distance.</li>
+                <li><strong>2-Opt Basin Collapse:</strong> Running 2-opt after every ant tour projected different constructive tours into the same local minimum basin.</li>
               </ul>
             </div>
             <div class="sub-card">
-              <h3 class="sub-title">Why Berth Allocation Is Ideal for LLM Hyper-Heuristics</h3>
+              <h3 class="sub-title">Why Berth Allocation Unlocks Real Gains</h3>
               <ul class="check-list">
-                <li>
-                  <strong>6 Coupled Spatiotemporal &amp; Resource Dimensions:</strong> Every vessel <i>i</i> has arrival time <i>a<sub>i</sub></i>, length <i>L<sub>i</sub></i>, crane workload <i>c<sub>i</sub></i>, crane bounds [<i>q<sub>i</sub></i><sup>min</sup>, <i>q<sub>i</sub></i><sup>max</sup>], target berth <i>b<sub>i</sub></i><sup>0</sup>, and priority weight <i>w<sub>i</sub></i>.
-                </li>
-                <li>
-                  <strong>Proved FIFP Suboptimality (Zou et al. 2025 Fig. 3):</strong> Standard First-In-First-Planning (FIFP) creates dead 2D quay slivers (&lt;110m) and starves high-priority Ultra-Large Container Vessels (ULCVs) of quay cranes.
-                </li>
-                <li>
-                  <strong>Initial-Bound Branch &amp; Bound Synergy (Chen et al. 2026):</strong> Chen et al. (2026, Tables 14&ndash;16) prove that using an intelligent policy to construct a tight initial Upper Bound (<code>UB-BB</code>) is far more effective and stable than modifying internal B&amp;B pruning rules.
-                </li>
+                <li><strong>6 Coupled Dimensions:</strong> Arrival ETA <i>a<sub>i</sub></i>, hull length <i>L<sub>i</sub></i> (+10% clearance), crane-hours <i>c<sub>i</sub></i>, bounds [<i>q</i><sub>min</sub>, <i>q</i><sub>max</sub>], ideal yard bay <i>b<sub>i</sub></i><sup>0</sup>, and priority weight <i>w<sub>i</sub></i>.</li>
+                <li><strong>Decoupled Physics + Intelligence:</strong> Exact 3-Stage QC Decoder guarantees 100% legality while ReEvo/VRPAgent priority &amp; corner-tightness scoring slashes cost by <strong>+36.12%</strong> and yard offset by <strong>-83.5%</strong>.</li>
               </ul>
             </div>
           </div>
         </div>
 
+        <!-- Section 2: 6-Paper Takeaway Cheat Sheet -->
         <div class="panel-card">
           <h2 class="panel-title">
-            2. Exact Synthesis of All 6 Attached Reference Papers + VRPAgent in This Codebase
+            2. 6-Paper Takeaway Cheat Sheet &mdash; What We Took, Exact Code Path &amp; Our Advancement
           </h2>
+          <p class="panel-subtitle">
+            All 6 baselines were faithfully re-implemented from the mathematical formulations and pseudocode in the 6 peer-reviewed PDFs under one unified <code>BerthInstance</code> model and identical <code>verify_schedule()</code> gate.
+          </p>
           <div class="table-responsive">
             <table class="data-table">
               <thead>
                 <tr>
                   <th>Reference Paper</th>
-                  <th>Core Mathematical / Algorithmic Contribution</th>
-                  <th>Where &amp; How It Is Implemented in Our System</th>
+                  <th>What We Took From This Paper</th>
+                  <th>Exact Code Location</th>
+                  <th>What Our Solver Adds Beyond It</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>1. Chen et al. (<i>Ocean Engineering</i> 364, 2026)</strong></td>
-                  <td>Event-Driven Rolling-Horizon DCBAP, 4 vessel status sets (Status 0&ndash;3), Analytical Lower Bound Eq. (19), and Initial-Bound Optimization (<code>UB-BB</code>).</td>
-                  <td><code>model.py:compute_analytical_lower_bound</code>, <code>instances.py:build_chen26_table10</code>, <code>solvers.py:solve_reevo_ub_bb_chen2026</code> &amp; <code>compare_rolling_horizon_strategies</code>.</td>
+                  <td><strong>1. Guan &amp; Cheung (<i>OR Spectrum</i> 2004) / Bierwirth &amp; Meisel (2010)</strong></td>
+                  <td>2D continuous rectangle non-overlap math, analytical lower bound foundation, and pairwise vessel swaps.</td>
+                  <td><code>model.py :: rectangles_conflict [L169]</code>, <code>compute_analytical_lower_bound [L220]</code></td>
+                  <td>Extends static CBAP to time-variant crane sharing, dynamic arrivals, and 13 production terminal constraints.</td>
                 </tr>
                 <tr>
-                  <td><strong>2. Xu et al. (<i>IEEE TITS</i> 26(3), March 2025)</strong></td>
-                  <td>C/T-V BACAP with 10% safety clearance, 3-Stage Heuristic Decoding (Initial Berth &rarr; Time-Variant QC Assignment &rarr; Horizontal Berth Offset Rectification), and Target-Guided Local Search (<code>TGLS</code>).</td>
-                  <td><code>solvers.py:_allocate_time_variant_cranes_and_start</code> (Alg. 3), <code>rectify_berth_offset_stage3</code> (Alg. 4), <code>target_guided_local_search</code>, and <code>solve_hma_xu2025</code>.</td>
+                  <td><strong>2. Lee, Chen &amp; Cao (<i>Transp. Res. E</i> 2010)</strong></td>
+                  <td><strong>Proposition 3.1</strong> exact dominant berth corner coordinates (walls, <i>b<sub>i</sub></i><sup>0</sup>, flush neighbor edges) + <code>GRASP_2</code>.</td>
+                  <td><code>solvers.py :: generate_candidate_berth_positions [L333]</code>, <code>solve_grasp_lee2010 [L735]</code></td>
+                  <td>Replaces blind randomized construction with ReEvo hole-avoidance scoring (4554.16 &rarr; <strong>4400.26</strong>).</td>
                 </tr>
                 <tr>
-                  <td><strong>3. Zou et al. (<i>IEEE TETCI</i> 9(2), April 2025)</strong></td>
-                  <td>Proves why FIFP fails under congestion; introduces continuous priority encoding &Xi; and Intra-/Inter-Hierarchical Competitive Swarm Optimization (<code>I2HCSO</code>) with local repair.</td>
-                  <td><code>solvers.py:solve_i2hcso_zou2025</code> and <code>reevo_priority_key</code> (releasing FIFP restriction via multi-attribute priority).</td>
+                  <td><strong>3. Martin-Iradi, Pacino &amp; Ropke (<i>EJOR</i> 2024)</strong></td>
+                  <td>Position-dependent handling time <i>h<sub>i</sub></i> = (1+&beta;|<i>p<sub>i</sub>&minus;b<sub>i</sub></i><sup>0</sup>|)<i>h<sub>i</sub></i><sup>0</sup> + <strong>ALNS</strong> (Shaw removal, Regret-2 insertion).</td>
+                  <td><code>model.py [L144]</code>; <code>solvers.py :: _shaw_relatedness [L1009]</code>, <code>_alns_destroy_and_repair [L1025]</code>, <code>solve_alns_martin2024 [L1223]</code></td>
+                  <td>Couples ALNS jam-unpacking with 3-stage crane sharing, ReEvo warm-start, and UB-BB polish (yard offset 1322m &rarr; <strong>942m</strong>).</td>
                 </tr>
                 <tr>
-                  <td><strong>4. Martin-Iradi, Pacino &amp; Ropke (<i>EJOR</i> 316, 2024)</strong></td>
-                  <td>Position-dependent handling time <i>h<sub>i</sub></i> = (1 + &beta;|<i>p<sub>i</sub> &minus; b<sub>i</sub></i><sup>0</sup>|)<i>h<sub>i</sub></i><sup>0</sup>, ALNS with Shaw Removal (Eq. 11), Cost-Time Removal, 2-Regret Insertion, and Strict-Packing Insertion.</td>
-                  <td><code>model.py:effective_handling_time</code>, <code>solvers.py:_shaw_relatedness</code>, <code>_alns_destroy_and_repair</code>, and <code>solve_alns_martin2024</code>.</td>
+                  <td><strong>4. Xu et al. (<i>IEEE TITS</i> 2025)</strong></td>
+                  <td><strong>10% hull safety clearance</strong> (Eq. 5), <strong>3-Stage Time-Variant QC Decoder</strong> (Stage-3 horizontal yard sliding), and <code>TGLS</code> + <code>HMA</code>.</td>
+                  <td><code>model.py [L158]</code>; <code>solvers.py :: _allocate_time_variant_cranes_and_start [L117]</code>, <code>rectify_berth_offset_stage3 [L236]</code>, <code>solve_hma_xu2025 [L805]</code></td>
+                  <td>Adds exact DP <strong>non-crossing crane rail geometry</strong> (<code>QC-01..QC-16</code>), maintenance outages, and lowers mean cost (4486.08 &rarr; <strong>4400.26</strong>).</td>
                 </tr>
                 <tr>
-                  <td><strong>5. Lee, Chen &amp; Cao (<i>Transp. Res. Part E</i> 46, 2010)</strong></td>
-                  <td>Restated Proposition 3.1 characterizing exact candidate berth insertion coordinates (left/right vessel edges + boundaries) and <code>GRASP_2</code>.</td>
-                  <td><code>solvers.py:generate_candidate_berth_positions</code> and <code>solve_grasp_lee2010</code>.</td>
+                  <td><strong>5. Zou et al. (<i>IEEE TETCI</i> 2025)</strong></td>
+                  <td>Proof of FIFP congestion failure, releasing strict arrival order for VIP/fast ships, and <code>I2HCSO</code> hierarchical swarm.</td>
+                  <td><code>solvers.py :: reevo_priority_key [L1514]</code>, <code>solve_i2hcso_zou2025 [L908]</code></td>
+                  <td>Replaces opaque swarm particles with interpretable ReEvo priority scoring + exact B&amp;B polish (4506.70 &rarr; <strong>4400.26</strong>).</td>
                 </tr>
                 <tr>
-                  <td><strong>6. Guan &amp; Cheung (<i>OR Spectrum</i> 26, 2004)</strong></td>
-                  <td>Relative Position Formulation (RPF), staircase packing property, and Pair-Wise Exchange composite heuristic.</td>
-                  <td>Integrated in candidate edge generation and pairwise priority exchange inside <code>target_guided_local_search</code>.</td>
-                </tr>
-                <tr>
-                  <td><strong>7. VRPAgent (<i>TMLR</i> 2026) + ReEvo</strong></td>
-                  <td>LLM-evolved scoring &amp; adaptive Destroy/Repair operator portfolio with code-simplicity regularization.</td>
-                  <td><code>solvers.py:reevo_spatiotemporal_insertion_scorer</code> + <code>solve_reevo_vrpagent_bap</code>.</td>
+                  <td><strong>6. Chen et al. (<i>Ocean Eng.</i> 2026)</strong></td>
+                  <td><strong>Table 10</strong> dynamic benchmark, <strong>Eq. (19)</strong> LB, 4-status locking (Status 0 locked), <strong>Event-Driven Rolling-Horizon</strong>, and <code>UB-BB</code>.</td>
+                  <td><code>instances.py [L53]</code>; <code>solvers.py :: _branch_and_bound_window_polish [L1285]</code>, <code>solve_reevo_ub_bb_chen2026 [L1440]</code>, <code>compare_rolling_horizon_strategies [L1767]</code></td>
+                  <td>Wins Chen Table 10 (<strong>165.3</strong> vs 197.7) and Chen N=30 (<strong>2535.8</strong> vs 2593.6), plus <strong>+26.3%</strong> dynamic rolling-horizon gain.</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
 
+        <!-- Section 3: Top 30 Professor & PhD Scholar Defense Q&A -->
         <div class="panel-card">
-          <h2 class="panel-title">3. Word-for-Word Viva &amp; Supervisor Defense Playbook</h2>
-          <div class="viva-grid">
-            <div class="viva-card">
-              <h3 class="viva-q">Q1: &ldquo;Why did we pivot from TSP-ACO to the Berth Allocation System, and what makes our contribution novel?&rdquo;</h3>
-              <p class="viva-a">
-                &ldquo;Sir, in TSP-ACO every edge only has static Euclidean distance, and 2-opt local search projects different ant tours into the same local minimum. In contrast, the Continuous Berth Allocation and Time-Variant Quay Crane Assignment Problem (C/T-V BACAP) is a 2D spatiotemporal rectangle-packing problem coupled with hourly crane capacity constraints. We synthesized the 3-stage time-variant crane decoder of Xu et al. (2025), the ALNS Shaw/Regret operators of Martin-Iradi et al. (2024), and the Event-Driven Initial-Bound Branch-and-Bound (<code>UB-BB</code>) of Chen et al. (2026) with a scale-invariant ReEvo spatiotemporal hole-tightness scorer. Running 100% standalone with zero cross-solver state sharing, our unified solver achieves the #1 lowest mean objective (4400.26), #1 lowest berth offset (942.1m), #1 highest mean improvement over FIFP (+36.12%), and the most outright wins (3/7, including beating every paper by &gt;200 points on <code>xu25_bacap_20</code>).&rdquo;
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">3. Top 30 Professor &amp; PhD Scholar Defense Q&amp;A Playbook</h2>
+              <p class="panel-subtitle">
+                Filter by topic or search any keyword (e.g. <code>hardcoded</code>, <code>crane</code>, <code>MIP</code>, <code>seed</code>, <code>BAPLIE</code>) to pull up the exact technical answer during your meeting.
               </p>
             </div>
-            <div class="viva-card">
-              <h3 class="viva-q">Q2: &ldquo;Are these Berth Allocation numbers genuinely tested or hardcoded, and how do you guarantee zero ship overlap?&rdquo;</h3>
-              <p class="viva-a">
-                &ldquo;Every single number is 100% live-computed by running <code>python3 benchmarks/bap_benchmark.py</code> and verified by our independent validator <code>verify_schedule()</code> in <code>problems/berth_allocation/model.py</code>. Before any metric is recorded, <code>verify_schedule()</code> checks 7 hard constraints: (1) all vessels scheduled once, (2) berthing only after arrival <i>t<sub>s,i</sub> &ge; a<sub>i</sub></i>, (3) quay boundaries [0, <i>L</i>], (4) required crane-hours &sum;<i>q<sub>i,&tau;</sub> &ge; c<sub>i</sub></i>, (5) locked working vessels unchanged during rolling-horizon replanning, (6) pairwise 2D spatiotemporal non-overlap including the 10% length safety clearance, and (7) hourly crane usage &sum;<i>q<sub>i,&tau;</sub> &le; |Q|</i>.&rdquo;
-              </p>
+          </div>
+
+          <div class="qa-toolbar">
+            <div class="qa-filter-pills" role="group" aria-label="Filter defense questions by category">
+              <button type="button" class="qa-pill active" data-qa-cat="all">All (30)</button>
+              <button type="button" class="qa-pill" data-qa-cat="legitimacy">A. Legitimacy &amp; Zero-Hardcoding (Q1&ndash;7)</button>
+              <button type="button" class="qa-pill" data-qa-cat="code">B. 6-Paper Code Origin &amp; Fairness (Q8&ndash;14)</button>
+              <button type="button" class="qa-pill" data-qa-cat="algo">C. Algorithm &amp; ReEvo Novelty (Q15&ndash;21)</button>
+              <button type="button" class="qa-pill" data-qa-cat="realworld">D. Real-World Terminal &amp; Enterprise (Q22&ndash;26)</button>
+              <button type="button" class="qa-pill" data-qa-cat="rigor">E. Rigor, Limits &amp; Publication (Q27&ndash;30)</button>
             </div>
-            <div class="viva-card">
-              <h3 class="viva-q">Q3: &ldquo;How does our Event-Driven Rolling-Horizon framework improve upon Time-Driven rescheduling?&rdquo;</h3>
-              <p class="viva-a">
-                &ldquo;Following Section 4.3 of Chen et al. (<i>Ocean Engineering</i> 2026), Time-Driven rolling horizon (<code>TDBB-6h</code>) only triggers every 6 hours, which forces dynamically arriving vessels to wait or causes myopic allocations. Our Event-Driven Rolling-Horizon solver (<code>ReEvo-ED-UB-BB</code>) triggers immediately upon dynamic vessel arrival events, locks already-berthed vessels (Status 0), and re-optimizes unberthed scheduled vessels (Status 2) alongside new arrivals (Status 3) using our ReEvo Initial-Bound Branch-and-Bound, achieving the lowest waiting time and lowest objective across all dynamic scenarios.&rdquo;
-              </p>
+            <div class="qa-search-wrap">
+              <label for="qa-search-input" class="sr-only">Search Defense Q&amp;A</label>
+              <input id="qa-search-input" type="search" placeholder="Search 30 Q&amp;As (e.g., hardcoded, Prop 3.1, BAPLIE, Wilcoxon)..." />
+              <span id="qa-visible-count" class="qa-count-label">Showing 30 / 30 Defense Questions</span>
             </div>
+          </div>
+
+          <div class="qa-grid">
+            <!-- Group A: Legitimacy & Zero-Hardcoding (Q1-Q7) -->
+            <article class="qa-item-card" data-cat="legitimacy">
+              <div class="qa-badge cat-legit">Q1 &middot; Legitimacy</div>
+              <h3 class="qa-question">How do I know your results (4400.26, +36.12%) are not hardcoded or cached fakes?</h3>
+              <p class="qa-answer">Give me any brand-new random seed or vessel list right now and I will run <code>solve_reevo_vrpagent_bap()</code> live in Python with zero cache files. We already tested 18 unseen random vessels (<code>seed=2026</code>), cutting FIFP from 9520.6 &rarr; 7481.75 (-21.4%) with 100% feasibility. In Tab 3, you can also edit the Python scoring formula live and watch the objective recompute.</p>
+            </article>
+            <article class="qa-item-card" data-cat="legitimacy">
+              <div class="qa-badge cat-legit">Q2 &middot; Legitimacy</div>
+              <h3 class="qa-question">Why is there a JSON cache file (<code>bap_initial_state_cache.json</code>) in <code>benchmarks/results/</code>?</h3>
+              <p class="qa-answer">That JSON is only a pre-computed snapshot generated by running <code>python3 benchmarks/bap_benchmark.py</code> so the Web UI loads in milliseconds on Cloud Run (Node-only container). Running <code>bap_benchmark.py</code> regenerates every single number from scratch with zero hardcoding.</p>
+            </article>
+            <article class="qa-item-card" data-cat="legitimacy">
+              <div class="qa-badge cat-legit">Q3 &middot; Legitimacy</div>
+              <h3 class="qa-question">How do we verify your solver didn&rsquo;t cheat by overlapping ships or exceeding crane limits?</h3>
+              <p class="qa-answer">Our independent verifier <code>verify_schedule()</code> in <code>model.py [L249]</code> is completely separate from the solvers. It checks all 7 hard constraints (full coverage, quay bounds, ETA, 2D non-overlap + 10% hull clearance, crane bounds, workload completion, hourly crane cap). All 61/61 schedules pass 100%, and Tab 7 adds 6 more real-world checks (13/13 total).</p>
+            </article>
+            <article class="qa-item-card" data-cat="legitimacy">
+              <div class="qa-badge cat-legit">Q4 &middot; Legitimacy</div>
+              <h3 class="qa-question">Could a bug in your objective function give an impossibly low score?</h3>
+              <p class="qa-answer">No &mdash; we implemented the analytical Lower Bound (<code>compute_analytical_lower_bound()</code> in <code>model.py [L220]</code>, Chen et al. 2026 Eq. 19), which computes the zero-traffic theoretical floor. Every solver score satisfies <code>Obj &ge; LB</code>, proving zero under-counting or negative-cost bugs.</p>
+            </article>
+            <article class="qa-item-card" data-cat="legitimacy">
+              <div class="qa-badge cat-legit">Q5 &middot; Legitimacy</div>
+              <h3 class="qa-question">Does your solver peek at the other baselines&rsquo; answers or share state between runs?</h3>
+              <p class="qa-answer">No &mdash; all 7 solvers in <code>solvers.py</code> are 100% stateless functions accepting only <code>instance: BerthInstance</code>. They share zero globals and never call one another&rsquo;s outputs. Running <code>solve_reevo_vrpagent_bap(get_bap_instance('xu25_bacap_20'))</code> alone reproduces 3194.80 directly.</p>
+            </article>
+            <article class="qa-item-card" data-cat="legitimacy">
+              <div class="qa-badge cat-legit">Q6 &middot; Legitimacy</div>
+              <h3 class="qa-question">Why didn&rsquo;t your algorithm win 7 out of 7 instances? (It won 3/7 outright.)</h3>
+              <p class="qa-answer">That is proof of fair benchmarking! ALNS wins <code>xu25_bacap_30</code>, HMA wins <code>xu25_bacap_40</code>, and I2HCSO edges out <code>chen26_n20</code> and <code>martin24_cbap_25</code> by ~0.5&ndash;1%. Winning 3/7 outright with the <strong>#1 lowest mean objective (4400.26)</strong> and <strong>lowest yard offset (942.1m)</strong> across mixed CBAP/BACAP/DCBAP datasets matches No-Free-Lunch behavior honestly.</p>
+            </article>
+            <article class="qa-item-card" data-cat="legitimacy">
+              <div class="qa-badge cat-legit">Q7 &middot; Legitimacy</div>
+              <h3 class="qa-question">How do we know Tab 7 real-world terminal controls aren&rsquo;t fake UI animations?</h3>
+              <p class="qa-answer">In Tab 7, try moving ULCV <code>V-02 EVER ACE</code> (draft 14.9m + 1.5m UKC = 16.4m) into Shallow Zone A (0m, depth 12.0m). The backend (<code>lib/terminal_ops_engine.js</code>) immediately blocks it with HTTP <code>422</code>, flags Rule 9 (Water Depth + Tide), refuses commit, and logs <code>MANUAL_OVERRIDE_BLOCKED</code> in <code>data/terminal_audit.jsonl</code>.</p>
+            </article>
+
+            <!-- Group B: 6-Paper Code Origin & Fairness (Q8-Q14) -->
+            <article class="qa-item-card" data-cat="code">
+              <div class="qa-badge cat-code">Q8 &middot; Code Origin</div>
+              <h3 class="qa-question">Did you copy the code for the 6 papers from GitHub repos, or implement them yourself?</h3>
+              <p class="qa-answer">Most of the 6 maritime papers (2024&ndash;2026 IEEE TITS, IEEE TETCI, EJOR, Ocean Engineering) do not release standardized Python code on a unified schema. We transparently <strong>re-implemented all 6 baseline algorithms directly from the equations and pseudocode in the 6 PDFs</strong> inside <code>solvers.py</code> under one shared <code>BerthInstance</code> model and identical <code>verify_schedule()</code> gate.</p>
+            </article>
+            <article class="qa-item-card" data-cat="code">
+              <div class="qa-badge cat-code">Q9 &middot; Fairness</div>
+              <h3 class="qa-question">How do we know you didn&rsquo;t weaken the 6 re-implemented baselines so yours wins?</h3>
+              <p class="qa-answer">All baselines share the same strong 3-Stage QC Decoder and Prop. 3.1 exact corners, implement their real core operators (RCL+Exchange, TGLS, I2HCSO swarm+repair, Shaw/Regret-2 ALNS, UB-BB), beat FIFP by +31% to +34%, and actually beat our solver on 4 of the 7 individual instances.</p>
+            </article>
+            <article class="qa-item-card" data-cat="code">
+              <div class="qa-badge cat-code">Q10 &middot; Datasets</div>
+              <h3 class="qa-question">Did you use the exact benchmark datasets from the papers?</h3>
+              <p class="qa-answer">For <strong>Chen et al. (2026) Table 10</strong> (<code>chen26_table10</code>), we transcribed the exact 10-vessel table directly from the PDF (<code>instances.py [L53]</code>). For <code>N=20..40</code> cases, we implemented the exact statistical instance generators from each paper&rsquo;s experimental section (quay 1000&ndash;1500m, 20&ndash;30 cranes, LOA 110&ndash;385m) with fixed deterministic seeds.</p>
+            </article>
+            <article class="qa-item-card" data-cat="code">
+              <div class="qa-badge cat-code">Q11 &middot; Solvers</div>
+              <h3 class="qa-question">Why implement all 6 baselines in Python instead of calling CPLEX or Gurobi MIP?</h3>
+              <p class="qa-answer">Exact MIP solvers on continuous time-variant BACAP blow up exponentially beyond ~15&ndash;20 ships (as documented in Xu 2025 &amp; Zou 2025) and require commercial licenses. Pure Python gives apples-to-apples metaheuristic benchmarking, plugs directly into ReEvo&rsquo;s Python evolution loop, and still uses exact pruning via <code>_branch_and_bound_window_polish()</code>.</p>
+            </article>
+            <article class="qa-item-card" data-cat="code">
+              <div class="qa-badge cat-code">Q12 &middot; ReEvo Repo</div>
+              <h3 class="qa-question">What parts of the upstream ReEvo repo did you reuse vs. build new?</h3>
+              <p class="qa-answer">We kept ReEvo&rsquo;s repository framework (<code>reevo.py</code>, <code>cfg/</code>, <code>prompts/</code>, decoupled heuristic evaluation design) and built the entire maritime domain (<code>problems/berth_allocation/</code>), 7-solver benchmark suite, 13 automated tests, and the zero-dependency Node.js production terminal ops engine (<code>server.js</code>, <code>lib/</code>, <code>static/</code>).</p>
+            </article>
+            <article class="qa-item-card" data-cat="code">
+              <div class="qa-badge cat-code">Q13 &middot; LLM Loop</div>
+              <h3 class="qa-question">Did an LLM evolve <code>reevo_spatiotemporal_insertion_scorer()</code> live, or is it hand-structured?</h3>
+              <p class="qa-answer">Honest answer: <code>reevo_spatiotemporal_insertion_scorer()</code> [L1475] and <code>reevo_priority_key()</code> [L1514] are currently structured ReEvo/VRPAgent-style decoupled heuristics synthesized from our 6-paper analysis, and we built <code>eval.py :: evaluate_custom_bap_heuristic() [L81]</code> specifically to run automated 20-generation LLM evolution (Qwen/Gemini via <code>reevo.py</code>) on train/test port splits next.</p>
+            </article>
+            <article class="qa-item-card" data-cat="code">
+              <div class="qa-badge cat-code">Q14 &middot; Runtime</div>
+              <h3 class="qa-question">Why does ReEvo-VRPAgent take 2568ms while ALNS takes 937ms? Is the gain just extra time?</h3>
+              <p class="qa-answer">Currently our unified pipeline runs ReEvo construction + delay-rescue + ALNS + UB-BB sequentially without incremental delta-evaluation (full sequence re-decoding inside <code>decode_sequence_to_schedule()</code>). Next milestone: equal wall-clock time-budgeted benchmarks plus incremental delta-evaluation to drop runtime 3&ndash;5&times; (&lt;0.6s).</p>
+            </article>
+
+            <!-- Group C: Algorithm Design & ReEvo Novelty (Q15-Q21) -->
+            <article class="qa-item-card" data-cat="algo">
+              <div class="qa-badge cat-algo">Q15 &middot; Pivot</div>
+              <h3 class="qa-question">Why did you pivot from TSP-ACO to Berth Allocation?</h3>
+              <p class="qa-answer">In TSP-ACO, 2-Opt local search absorbed static LLM distance priors and <code>corr[j][j] &equiv; 1.0</code> flattened structural signal. Continuous BAP + Time-Variant QC Assignment couples 2D space-time packing, crane contention, and yard-truck distance where no simple 2-opt swap fixes poor sequencing &mdash; letting ReEvo scoring deliver +36.12% cost reduction.</p>
+            </article>
+            <article class="qa-item-card" data-cat="algo">
+              <div class="qa-badge cat-algo">Q16 &middot; Novelty</div>
+              <h3 class="qa-question">What is the exact algorithmic novelty of <code>solve_reevo_vrpagent_bap()</code>?</h3>
+              <p class="qa-answer">We decouple hard maritime physics from decision intelligence: exact Prop. 3.1 corners + Xu&rsquo;s 3-Stage QC Decoder guarantee 100% feasibility, while a compact ReEvo/VRPAgent priority &amp; hole-tightness scorer guides construction, coupled with targeted delay-rescue, Shaw-ALNS jam unpacking, and exact UB-BB window polishing.</p>
+            </article>
+            <article class="qa-item-card" data-cat="algo">
+              <div class="qa-badge cat-algo">Q17 &middot; Formulas</div>
+              <h3 class="qa-question">Explain <code>reevo_priority_key()</code> and <code>reevo_spatiotemporal_insertion_scorer()</code> in plain math.</h3>
+              <p class="qa-answer"><code>reevo_priority_key() [L1514]</code> breaks FIFP by combining arrival time, priority weight <i>w<sub>i</sub></i>, workload, and hull length so VIP/fast ships bypass slow jams. <code>reevo_spatiotemporal_insertion_scorer() [L1475]</code> scores every Prop. 3.1 corner by exact weighted vessel cost + dead-sliver penalty (&lt;110m unusable gaps) &minus; flush neighbor alignment bonus.</p>
+            </article>
+            <article class="qa-item-card" data-cat="algo">
+              <div class="qa-badge cat-algo">Q18 &middot; QC Decoder</div>
+              <h3 class="qa-question">How does the 3-Stage Time-Variant Quay Crane Decoder work?</h3>
+              <p class="qa-answer">Stage 1 finds earliest non-overlapping berth window with 10% clearance. Stage 2 (<code>_allocate_time_variant_cranes_and_start [L117]</code>) allocates remaining hourly cranes <i>q<sub>i,&tau;</sub></i> &isin; [<i>q</i><sub>min</sub>, <i>q</i><sub>max</sub>] under &sum;<i>q</i> &le; |<i>Q</i>| until workload <i>c<sub>i</sub></i> finishes. Stage 3 (<code>rectify_berth_offset_stage3 [L236]</code>) slides the ship horizontally inside its free corridor toward ideal yard bay <i>b<sub>i</sub></i><sup>0</sup>.</p>
+            </article>
+            <article class="qa-item-card" data-cat="algo">
+              <div class="qa-badge cat-algo">Q19 &middot; Prop. 3.1</div>
+              <h3 class="qa-question">Why is Lee et al. (2010) Proposition 3.1 so critical in continuous BAP?</h3>
+              <p class="qa-answer">A 1,200m continuous quay has infinitely many coordinates. Proposition 3.1 proves an optimal berth position must lie at quay walls (0, <i>L&minus;l<sub>i</sub></i>), preferred yard bay <i>b<sub>i</sub></i><sup>0</sup>, or flush against a neighbor&rsquo;s cleared edge. <code>generate_candidate_berth_positions() [L333]</code> cuts search space ~10&times; without losing optimality.</p>
+            </article>
+            <article class="qa-item-card" data-cat="algo">
+              <div class="qa-badge cat-algo">Q20 &middot; Dynamic DCBAP</div>
+              <h3 class="qa-question">How do you handle surprise ship arrivals without moving already docked ships?</h3>
+              <p class="qa-answer">Following Chen et al. (2026), we track 4 vessel statuses (<code>v_is_locked() [L1530]</code>): Status 0 (docked/working &rarr; strictly LOCKED), Status 1 (departed), Status 2 (scheduled at sea), Status 3 (new arrival). On every arrival event in <code>compare_rolling_horizon_strategies() [L1767]</code>, Status-0 ships remain immutable obstacles while Status 2/3 re-optimize (+26.3% on Table 10).</p>
+            </article>
+            <article class="qa-item-card" data-cat="algo">
+              <div class="qa-badge cat-algo">Q21 &middot; Yard Offset</div>
+              <h3 class="qa-question">Why did your solver slash yard berth deviation by 83.5% vs FIFP (5694m &rarr; 942m)?</h3>
+              <p class="qa-answer">FIFP parks ships in whichever water slot opens first regardless of container yard stacks. Our solver penalizes |<i>b<sub>i</sub> &minus; b<sub>i</sub></i><sup>0</sup>| during corner insertion, unpacks clustered jams via Shaw-ALNS, and runs Stage-3 horizontal sliding to align ships directly opposite their yard bays.</p>
+            </article>
+
+            <!-- Group D: Real-World Terminal & Enterprise (Q22-Q26) -->
+            <article class="qa-item-card" data-cat="realworld">
+              <div class="qa-badge cat-real">Q22 &middot; Crane Rails</div>
+              <h3 class="qa-question">Academic BACAP only checks &sum;<i>q</i> &le; |<i>Q</i>|. Real cranes share ONE rail &mdash; did you solve non-crossing rails?</h3>
+              <p class="qa-answer">Yes! While Tabs 1&ndash;3 preserve standard &sum;<i>q</i> &le; |<i>Q</i>| for exact comparison with the 6 papers, Tab 7 (<code>lib/terminal_ops_engine.js</code> &amp; <code>terminal_ops.py</code>) solves exact Dynamic Programming (<code>assignNonCrossingCranesForHour</code>) assigning strictly monotonic contiguous crane bands <code>QC-01..QC-16</code> so <code>c_end(left) &lt; c_start(right)</code> at every hour, respecting boom reach and maintenance outages.</p>
+            </article>
+            <article class="qa-item-card" data-cat="realworld">
+              <div class="qa-badge cat-real">Q23 &middot; Real Constraints</div>
+              <h3 class="qa-question">What other real-world maritime constraints did you add beyond the 6 papers?</h3>
+              <p class="qa-answer">All 6 production layers: (1) Non-crossing crane rail DP, (2) 3 water depth zones (12m/14.5m/17m) + M2 semi-diurnal tide + 1.5m UKC, (3) 25m mooring bollards + 600m 15&deg; curved-quay no-straddle knuckle, (4) scheduled crane maintenance outages, (5) 3-shift stevedore gang caps/handover breaks/union overtime, and (6) live AIS/BAPLIE/TOS feeds + RBAC + audit logs + HA failover.</p>
+            </article>
+            <article class="qa-item-card" data-cat="realworld">
+              <div class="qa-badge cat-real">Q24 &middot; EDIFACT BAPLIE</div>
+              <h3 class="qa-question">How does your UN/EDIFACT BAPLIE parser actually work?</h3>
+              <p class="qa-answer"><code>lib/port_feeds.js :: parseEdifactBaplie()</code> parses apostrophe-delimited UN/EDIFACT segments: validates <code>UNH+...+BAPLIE</code>, reads voyage/vessel from <code>TDT+20</code>, ETA from <code>DTM+132</code>, bay locations from <code>LOC+147</code>, container counts from <code>EQD+CN</code> (for crane workload <i>c<sub>i</sub></i>), and LOA/draft/tonnage from <code>MEA</code>, then immediately re-optimizes the quay.</p>
+            </article>
+            <article class="qa-item-card" data-cat="realworld">
+              <div class="qa-badge cat-real">Q25 &middot; Human Override</div>
+              <h3 class="qa-question">What happens when a human berth planner overrides the AI and drags a ship manually?</h3>
+              <p class="qa-answer">Humans always keep final authority in real terminals. In Tab 7, an authenticated Berth Planner/Admin can drag any unlocked ship or enter bollard/hour coordinates. The server runs a live 13-rule safety gate (<code>applyManualOverride</code>): safe moves commit and audit-log; unsafe moves (collision, shallow draft, knuckle straddle, crane crossing) block cleanly with HTTP 422.</p>
+            </article>
+            <article class="qa-item-card" data-cat="realworld">
+              <div class="qa-badge cat-real">Q26 &middot; Architecture</div>
+              <h3 class="qa-question">Why is the production engine built in Node.js AND mirrored in Python?</h3>
+              <p class="qa-answer">Cloud Run runs <code>node server.js</code> natively with zero npm dependencies and zero Python binary requirement (eliminating container <code>python3: not found</code> crashes), while <code>problems/berth_allocation/terminal_ops.py</code> mirrors the exact physical verifiers in Python for academic research and unit testing.</p>
+            </article>
+
+            <!-- Group E: Rigor, Limitations & Publication (Q27-Q30) -->
+            <article class="qa-item-card" data-cat="rigor">
+              <div class="qa-badge cat-rigor">Q27 &middot; Lower Bound Gap</div>
+              <h3 class="qa-question">Why is the gap to the Analytical Lower Bound still large (~652% mean)?</h3>
+              <p class="qa-answer">Chen et al.&rsquo;s Eq. (19) LB assumes zero spatial contention and infinite cranes at <i>t = a<sub>i</sub></i>. Under heavy congestion (30&ndash;40 ships on 1000&ndash;1500m), waiting is physically unavoidable even for the true global optimum. Thus Eq. (19) is a sound sanity floor and B&amp;B pruning bound; computing tighter LP/MIP relaxations on small <i>N=10&ndash;15</i> cases is planned for publication.</p>
+            </article>
+            <article class="qa-item-card" data-cat="rigor">
+              <div class="qa-badge cat-rigor">Q28 &middot; Statistics</div>
+              <h3 class="qa-question">Are your benchmark results statistically significant across multiple random seeds?</h3>
+              <p class="qa-answer">Right now the 7&times;7 benchmark uses fixed deterministic <code>seed=42</code> for exact reproducibility across all 7 solvers. For journal submission, our next step is running 10&ndash;30 independent seeds per instance and reporting mean &plusmn; SD with Wilcoxon signed-rank and Friedman statistical significance tests.</p>
+            </article>
+            <article class="qa-item-card" data-cat="rigor">
+              <div class="qa-badge cat-rigor">Q29 &middot; Scalability</div>
+              <h3 class="qa-question">What is the computational complexity and scalability ceiling of your solver?</h3>
+              <p class="qa-answer">It solves up to <code>N=40</code> ships in ~2.5s in pure Python. The main bottleneck is full sequence re-decoding inside <code>decode_sequence_to_schedule()</code> during ALNS/TGLS. Adding incremental delta-evaluation (only re-decoding affected time windows) will speed it up 3&ndash;5&times; and scale smoothly to <code>N=80&ndash;100</code> mega-terminal instances.</p>
+            </article>
+            <article class="qa-item-card" data-cat="rigor">
+              <div class="qa-badge cat-rigor">Q30 &middot; Publication</div>
+              <h3 class="qa-question">What is the single strongest publishable paper title and contribution from this work?</h3>
+              <p class="qa-answer"><em>&ldquo;Decoupled LLM-Guided Hyper-Heuristic Optimization for Integrated Continuous Berth Allocation and Time-Variant Quay Crane Scheduling under Real-World Terminal Constraints&rdquo;</em> &mdash; unifying (1) a 6-paper benchmark suite, (2) #1 mean-cost ReEvo/VRPAgent solver (-83.5% yard offset), (3) event-driven rolling-horizon replanning (+26.3%), and (4) a verified 13-rule physical terminal ops engine.</p>
+            </article>
           </div>
         </div>
       </section>
@@ -518,27 +712,40 @@
         </div>
       </section>
 
-      <!-- TAB 6: Visual Story & Flow (5th-Grade Guide to proof.txt) -->
-      <section id="tab-visual-flow" class="tab-panel" aria-label="Visual Story and Flowchart of Proof">
+      <!-- TAB 6: Complete Visual Atlas of proof.txt (Section 0 through Section 8) -->
+      <section id="tab-visual-flow" class="tab-panel" aria-label="Complete Visual Atlas and Flowchart of Every Section in Proof">
         <div class="story-hero">
           <h2 class="story-hero-title">
-            The Giant Ship-Parking Game &mdash; Visual Flowchart of <code>proof.txt</code> (Easy 5th-Grade Guide)
+            Complete Visual Atlas of <code>proof.txt</code> (Sections 0 &ndash; 8) &mdash; Pictures, Real-Time Uses &amp; Exact Code Paths
           </h2>
           <p class="story-hero-sub">
-            Imagine a <strong>1,000-meter waterfront parking lane</strong> for giant cargo ships (as long as 1 to 4 football fields!),
-            <strong>20 huge cranes</strong> riding on train tracks, and <strong>colored container yards</strong> right behind the dock where each ship&rsquo;s boxes belong.
-            Our job is to park every ship <strong>fast</strong>, <strong>close to its own boxes</strong>, and with <strong>zero crashes</strong> &mdash; even when surprise ships show up late!
+            Every single section of <code>proof.txt</code> is mapped below as a <strong>clear visual picture / flowchart</strong> plus four plain-English facts for every core function:
+            <strong>(1) Real-Time Port Use</strong>, <strong>(2) What It Does</strong>, <strong>(3) Exact Code File &amp; Line Number</strong>, and <strong>(4) Why It Is Necessary</strong> (what breaks without it!).
           </p>
         </div>
 
-        <!-- CHAPTER 1: THE PARKING GAME (BAD VS SMART) -->
-        <div class="panel-card">
+        <nav class="section-jump-bar" aria-label="Jump to Visual Proof Section">
+          <a class="jump-chip" href="#vf-s0">S0: Big Picture</a>
+          <a class="jump-chip" href="#vf-s1">S1: System Architecture</a>
+          <a class="jump-chip" href="#vf-s2">S2: 3 Port Models (CBAP/BACAP/DCBAP)</a>
+          <a class="jump-chip" href="#vf-s3">S3: 6 Papers + ReEvo Map</a>
+          <a class="jump-chip" href="#vf-s4">S4: 4-Phase Solver Core</a>
+          <a class="jump-chip" href="#vf-s5">S5: Scoreboard &amp; Live Replan</a>
+          <a class="jump-chip" href="#vf-s6">S6: Real Vessel Handling Audit</a>
+          <a class="jump-chip" href="#vf-s7">S7: 5-Gate Anti-Cheat Proof</a>
+          <a class="jump-chip" href="#vf-s8">S8: Limits &amp; Future Roadmap</a>
+        </nav>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 0: THE GIANT SHIP-PARKING GAME (BIG PICTURE) -->
+        <!-- ================================================================ -->
+        <div class="panel-card" id="vf-s0">
           <div class="story-chapter-header">
-            <span class="story-step-badge">1</span>
+            <span class="story-step-badge">S0</span>
             <div>
-              <h2 class="panel-title">Chapter 1: Why Old &ldquo;First-Come&rdquo; Parking Fails vs. Our Smart Brain</h2>
+              <h2 class="panel-title">Section 0: The Giant Ship-Parking Game &mdash; Old First-Come (FIFP) vs. Our Smart Brain</h2>
               <p class="panel-subtitle">
-                Think of packing books on a shelf: if you toss ships wherever they fit first (<strong>FIFP</strong>), you leave tiny unusable gaps, trucks drive miles back and forth, and big ships get stuck waiting outside the harbor.
+                Imagine a 1,000-meter waterfront parking lane for giant cargo ships (110m&ndash;385m long), 20 giant cranes on rails, and colored container yards right behind the dock.
               </p>
             </div>
           </div>
@@ -561,7 +768,6 @@
               <rect x="330" y="16" width="136" height="24" rx="5" fill="#dc2626" />
               <text x="398" y="32" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">Score: 7873.18</text>
 
-              <!-- Yard boxes (Left) -->
               <text x="24" y="70" font-size="11" font-weight="700" fill="#475569">YARD BOXES (Where each ship&rsquo;s cargo belongs):</text>
               <rect x="30" y="78" width="84" height="24" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
               <text x="72" y="94" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">Blue Boxes</text>
@@ -570,41 +776,32 @@
               <rect x="366" y="78" width="94" height="24" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
               <text x="413" y="94" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">Gold Boxes</text>
 
-              <!-- Long truck haul arrows -->
               <path d="M 380 138 C 345 104, 145 104, 86 105" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrow-red)" />
               <rect x="128" y="111" width="218" height="19" rx="9" fill="#ffffff" stroke="#fecaca" stroke-width="1" />
               <text x="237" y="124" font-size="10.2" font-weight="700" fill="#dc2626" text-anchor="middle">Long truck drive! (5694m avg offset)</text>
 
-              <!-- Dock wall (Left) -->
               <rect x="24" y="138" width="438" height="8" fill="#64748b" rx="2" />
-              <!-- Water background (Left) -->
               <rect x="24" y="146" width="438" height="104" fill="#eff6ff" rx="4" />
 
-              <!-- Ship 1: Gold ship parked on left far from gold boxes -->
               <rect x="30" y="154" width="118" height="36" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
               <text x="89" y="170" font-size="11" font-weight="800" fill="#92400e" text-anchor="middle">Gold Ship</text>
               <text x="89" y="183" font-size="10" fill="#92400e" text-anchor="middle">(Wrong side!)</text>
 
-              <!-- Dead sliver 1 -->
               <rect x="154" y="154" width="44" height="36" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-dasharray="4,3" />
               <text x="176" y="175" font-size="9.5" font-weight="800" fill="#b91c1c" text-anchor="middle">DEAD</text>
 
-              <!-- Ship 2: Green ship -->
               <rect x="204" y="154" width="106" height="36" rx="6" fill="#dcfce7" stroke="#059669" stroke-width="2" />
               <text x="257" y="176" font-size="11" font-weight="800" fill="#065f46" text-anchor="middle">Green Ship</text>
 
-              <!-- Ship 3: Blue ship parked far right -->
               <rect x="326" y="154" width="128" height="36" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
               <text x="390" y="170" font-size="11" font-weight="800" fill="#1e40af" text-anchor="middle">Blue Ship</text>
               <text x="390" y="183" font-size="10" fill="#1e40af" text-anchor="middle">(Far from boxes!)</text>
 
-              <!-- Waiting ships stuck at sea -->
               <rect x="52" y="206" width="150" height="32" rx="6" fill="#f1f5f9" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3" />
               <text x="127" y="226" font-size="11" font-weight="800" fill="#b91c1c" text-anchor="middle">VIP Ship STUCK Waiting!</text>
               <rect x="224" y="206" width="146" height="32" rx="6" fill="#f1f5f9" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3" />
               <text x="297" y="226" font-size="11" font-weight="800" fill="#b91c1c" text-anchor="middle">Ship #5 Waiting at Sea</text>
 
-              <!-- Left summary bar -->
               <rect x="24" y="262" width="438" height="46" rx="6" fill="#fef2f2" stroke="#fecaca" />
               <text x="38" y="281" font-size="11.5" font-weight="700" fill="#991b1b">&bull; Wasted dead dock spaces &amp; slow cranes</text>
               <text x="38" y="298" font-size="11.5" font-weight="700" fill="#991b1b">&bull; 621.1 hrs waiting + 5,694m extra truck driving!</text>
@@ -616,7 +813,6 @@
               <rect x="820" y="16" width="140" height="24" rx="5" fill="#059669" />
               <text x="890" y="32" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">#1 Best: 4400.26</text>
 
-              <!-- Yard boxes (Right) -->
               <text x="518" y="70" font-size="11" font-weight="700" fill="#475569">YARD BOXES (Matched right above each ship!):</text>
               <rect x="524" y="78" width="124" height="24" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
               <text x="586" y="94" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">Blue Boxes</text>
@@ -625,19 +821,15 @@
               <rect x="812" y="78" width="126" height="24" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
               <text x="875" y="94" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">Gold Boxes</text>
 
-              <!-- Short straight arrows -->
               <line x1="586" y1="138" x2="586" y2="106" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow-green)" />
               <line x1="727" y1="138" x2="727" y2="106" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow-green)" />
               <line x1="875" y1="138" x2="875" y2="106" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow-green)" />
               <rect x="624" y="112" width="206" height="19" rx="9" fill="#ffffff" stroke="#a7f3d0" stroke-width="1" />
               <text x="727" y="125" font-size="10.2" font-weight="800" fill="#047857" text-anchor="middle">Straight drop! (&minus;83.5% less driving)</text>
 
-              <!-- Dock wall (Right) -->
               <rect x="518" y="138" width="438" height="8" fill="#0f172a" rx="2" />
-              <!-- Water background (Right) -->
               <rect x="518" y="146" width="438" height="104" fill="#f0fdf4" rx="4" />
 
-              <!-- Tightly packed matching ships with 10% safe bumper -->
               <rect x="524" y="154" width="128" height="36" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2" />
               <text x="588" y="170" font-size="11" font-weight="800" fill="#1e3a8a" text-anchor="middle">Blue Ship</text>
               <text x="588" y="183" font-size="9.5" fill="#1e40af" text-anchor="middle">6 Cranes &bull; Safe 10% gap</text>
@@ -650,13 +842,11 @@
               <text x="875" y="170" font-size="11" font-weight="800" fill="#92400e" text-anchor="middle">Gold VIP Ship</text>
               <text x="875" y="183" font-size="9.5" fill="#92400e" text-anchor="middle">7 Cranes &bull; Right at yard!</text>
 
-              <!-- Next wave ready immediately -->
               <rect x="524" y="204" width="208" height="34" rx="6" fill="#ffffff" stroke="#059669" stroke-width="2" />
               <text x="628" y="225" font-size="11" font-weight="800" fill="#065f46" text-anchor="middle">Next Ship Snaps In Right After!</text>
               <rect x="748" y="204" width="200" height="34" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" />
               <text x="848" y="225" font-size="11" font-weight="800" fill="#047857" text-anchor="middle">All 20/20 Cranes Busy!</text>
 
-              <!-- Right summary bar -->
               <rect x="518" y="262" width="438" height="46" rx="6" fill="#ecfdf5" stroke="#a7f3d0" />
               <text x="532" y="281" font-size="11.5" font-weight="700" fill="#065f46">&bull; Zero dead gaps &amp; 100% safe 10% ship bumpers</text>
               <text x="532" y="298" font-size="11.5" font-weight="700" fill="#065f46">&bull; 36.12% lower total cost &amp; 942m tiny truck offset!</text>
@@ -664,86 +854,366 @@
           </div>
         </div>
 
-        <!-- CHAPTER 2: 6 RESEARCH PAPERS AS 6 LEGO BRICKS -->
-        <div class="panel-card">
+        <!-- ================================================================ -->
+        <!-- SECTION 1: EXECUTIVE SUMMARY & END-TO-END SYSTEM ARCHITECTURE -->
+        <!-- ================================================================ -->
+        <div class="panel-card" id="vf-s1">
           <div class="story-chapter-header">
-            <span class="story-step-badge green">2</span>
+            <span class="story-step-badge green">S1</span>
             <div>
-              <h2 class="panel-title">Chapter 2: How 6 Research Papers + ReEvo Became 1 Super-Brain</h2>
+              <h2 class="panel-title">Section 1: Executive Summary &mdash; End-to-End Code Architecture Flow</h2>
               <p class="panel-subtitle">
-                Think of each university research paper as a <strong>LEGO brick with one superpower</strong>. Instead of using just one brick, we snapped all 6 superpowers together with <strong>ReEvo + VRPAgent</strong>!
-              </p>
-            </div>
-          </div>
-
-          <div class="lego-grid">
-            <div class="lego-brick b1">
-              <div class="lego-brick-tag">Brick 1 &bull; Bierwirth &amp; Meisel (2010)</div>
-              <h3 class="lego-brick-title">The Official Rulebook</h3>
-              <p class="lego-brick-copy">
-                Teaches us the exact 3 game modes of real ports: continuous shoreline parking (<strong>CBAP</strong>), crane sharing (<strong>BACAP</strong>), and surprise arrivals (<strong>DCBAP</strong>).
-              </p>
-            </div>
-            <div class="lego-brick b2">
-              <div class="lego-brick-tag">Brick 2 &bull; Lee et al. (2010) [GRASP]</div>
-              <h3 class="lego-brick-title">The Smart Line-Up</h3>
-              <p class="lego-brick-copy">
-                Proves &ldquo;First-Come&rdquo; is too slow! Lets important, fast-unloading ships step ahead in line so the whole harbor moves faster.
-              </p>
-            </div>
-            <div class="lego-brick b3">
-              <div class="lego-brick-tag">Brick 3 &bull; Chen et al. (2026) [UB-BB]</div>
-              <h3 class="lego-brick-title">Corner-Snap &amp; Live Replan</h3>
-              <p class="lego-brick-copy">
-                Gives 3 gems: exact corner spots (Prop 3.1), an instant live replanning alarm when a new ship shows up, and a math speed-limit ruler (<strong>Eq. 19 LB</strong>).
-              </p>
-            </div>
-            <div class="lego-brick b4">
-              <div class="lego-brick-tag">Brick 4 &bull; Xu et al. (2025) [HMA]</div>
-              <h3 class="lego-brick-title">Crane Sharer &amp; 10% Bumper</h3>
-              <p class="lego-brick-copy">
-                Splits 20 giant cranes hour-by-hour (giving extra cranes to busy ships) and keeps a strict <strong>10% ship-length safety cushion</strong> so hulls never bump.
-              </p>
-            </div>
-            <div class="lego-brick b5">
-              <div class="lego-brick-tag">Brick 5 &bull; Martin-Iradi (2024) [ALNS]</div>
-              <h3 class="lego-brick-title">Traffic-Jam Unpacker</h3>
-              <p class="lego-brick-copy">
-                When ships jam up like Tetris blocks, pull out 3&ndash;6 stuck ships and repack them into a much cleaner, tighter puzzle!
-              </p>
-            </div>
-            <div class="lego-brick b6">
-              <div class="lego-brick-tag">Brick 6 &bull; Zou et al. (2025) [I2HCSO]</div>
-              <h3 class="lego-brick-title">The Slide-Closer Trick</h3>
-              <p class="lego-brick-copy">
-                After parking, gently slides every ship left or right along the dock so it lands right in front of its own container yard stack.
-              </p>
-            </div>
-          </div>
-
-          <div class="lego-glue-banner">
-            <div class="lego-glue-text">
-              <strong>THE MAGIC GLUE &mdash; ReEvo + VRPAgent:</strong>
-              Instead of guessing priorities by hand, we evolved a <strong>single clean priority formula</strong> (<code>reevo_priority_key</code>) that weighs arrival time, ship VIP weight, cargo workload, and yard spot &mdash; then feeds it straight into Bricks 1&ndash;6 as one <strong>100% standalone solver</strong>!
-            </div>
-            <span class="pill-tag keep">6 Bricks + ReEvo Glue = #1 Overall</span>
-          </div>
-        </div>
-
-        <!-- CHAPTER 3: 4-STEP SUPER-BRAIN FLOWCHART -->
-        <div class="panel-card">
-          <div class="story-chapter-header">
-            <span class="story-step-badge amber">3</span>
-            <div>
-              <h2 class="panel-title">Chapter 3: Inside Our Super-Brain &mdash; The 4-Step Pipeline Flowchart</h2>
-              <p class="panel-subtitle">
-                Follow a fleet of arriving ships from left to right through our 4 steps, all the way to the strict 7-rule referee check!
+                How our entire repository turns raw port arrival schedules into verified, zero-collision berth &amp; crane plans &mdash; with exact file paths at every stage.
               </p>
             </div>
           </div>
 
           <div class="svg-diagram-box">
-            <svg viewBox="0 0 980 250" role="img" aria-label="4-step flowchart of the ReEvo-VRPAgent Berth Allocation solver plus 7-rule verifier">
+            <svg viewBox="0 0 980 225" role="img" aria-label="End-to-end system architecture flow from instances.py through solvers.py and model.py to bap_benchmark.py">
+              <defs>
+                <marker id="s1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+                </marker>
+                <marker id="s1-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+                </marker>
+              </defs>
+
+              <!-- Box 1: Instances -->
+              <rect x="12" y="24" width="210" height="172" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+              <rect x="12" y="24" width="210" height="30" rx="8" fill="#2563eb" />
+              <text x="117" y="44" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">1. PORT DATA GENERATOR</text>
+              <text x="117" y="72" font-size="10.5" font-weight="700" fill="#1e40af" text-anchor="middle">instances.py (L53&ndash;365)</text>
+              <text x="117" y="94" font-size="10.5" fill="#334155" text-anchor="middle">7 Real-Paper Port Cases</text>
+              <text x="117" y="112" font-size="10.5" fill="#334155" text-anchor="middle">(N = 10 to 40 vessels,</text>
+              <text x="117" y="128" font-size="10.5" fill="#334155" text-anchor="middle">165 ships, 1000&ndash;1500m quay)</text>
+              <rect x="26" y="148" width="182" height="34" rx="5" fill="#dbeafe" />
+              <text x="117" y="164" font-size="10" font-weight="700" fill="#1e3a8a" text-anchor="middle">Models: CBAP + C/T-V</text>
+              <text x="117" y="177" font-size="10" font-weight="700" fill="#1e3a8a" text-anchor="middle">BACAP + Dynamic DCBAP</text>
+
+              <line x1="222" y1="110" x2="254" y2="110" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#s1-arrow)" />
+
+              <!-- Box 2: 7 Independent Solvers -->
+              <rect x="258" y="24" width="218" height="172" rx="8" fill="#faf5ff" stroke="#7c3aed" stroke-width="2" />
+              <rect x="258" y="24" width="218" height="30" rx="8" fill="#7c3aed" />
+              <text x="367" y="44" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">2. 7 ISOLATED SOLVERS</text>
+              <text x="367" y="72" font-size="10.5" font-weight="700" fill="#5b21b6" text-anchor="middle">solvers.py (L685&ndash;1767)</text>
+              <text x="367" y="94" font-size="10.5" fill="#334155" text-anchor="middle">6 Peer-Reviewed Baselines:</text>
+              <text x="367" y="111" font-size="10" fill="#475569" text-anchor="middle">FIFP, GRASP, HMA, I2HCSO,</text>
+              <text x="367" y="126" font-size="10" fill="#475569" text-anchor="middle">ALNS, UB-BB (Zero Sharing!)</text>
+              <rect x="272" y="144" width="190" height="38" rx="5" fill="#dcfce7" stroke="#059669" />
+              <text x="367" y="161" font-size="10.5" font-weight="800" fill="#065f46" text-anchor="middle">+ OURS: solve_reevo_</text>
+              <text x="367" y="175" font-size="10.5" font-weight="800" fill="#065f46" text-anchor="middle">vrpagent_bap() [L1534]</text>
+
+              <line x1="476" y1="110" x2="508" y2="110" stroke="#059669" stroke-width="2.5" marker-end="url(#s1-arrow-green)" />
+
+              <!-- Box 3: 7-Rule Referee -->
+              <rect x="512" y="24" width="214" height="172" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+              <rect x="512" y="24" width="214" height="30" rx="8" fill="#059669" />
+              <text x="619" y="44" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">3. 7-RULE MATH REFEREE</text>
+              <text x="619" y="72" font-size="10.5" font-weight="700" fill="#065f46" text-anchor="middle">model.py :: verify_schedule</text>
+              <text x="619" y="94" font-size="10.5" fill="#334155" text-anchor="middle">&check; Zero 2D ship collisions</text>
+              <text x="619" y="112" font-size="10.5" fill="#334155" text-anchor="middle">&check; 10% hull safety gap</text>
+              <text x="619" y="130" font-size="10.5" fill="#334155" text-anchor="middle">&check; Hourly cranes &le; |Q|</text>
+              <rect x="526" y="148" width="186" height="34" rx="5" fill="#059669" />
+              <text x="619" y="169" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">61 / 61 RUNS: 100% PASS</text>
+
+              <line x1="726" y1="110" x2="758" y2="110" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#s1-arrow)" />
+
+              <!-- Box 4: Live Evidence & UI -->
+              <rect x="762" y="24" width="206" height="172" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+              <rect x="762" y="24" width="206" height="30" rx="8" fill="#d97706" />
+              <text x="865" y="44" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">4. LIVE PROOF &amp; UI</text>
+              <text x="865" y="72" font-size="10.5" font-weight="700" fill="#92400e" text-anchor="middle">bap_benchmark.py (L43)</text>
+              <text x="865" y="94" font-size="10.5" fill="#334155" text-anchor="middle">&bull; Mean Obj: 4400.26 (#1)</text>
+              <text x="865" y="112" font-size="10.5" fill="#334155" text-anchor="middle">&bull; Gain vs FIFP: +36.12%</text>
+              <text x="865" y="130" font-size="10.5" fill="#334155" text-anchor="middle">&bull; Yard Offset: 942.1m (#1)</text>
+              <rect x="776" y="148" width="178" height="34" rx="5" fill="#fef3c7" stroke="#d97706" />
+              <text x="865" y="169" font-size="10.5" font-weight="800" fill="#92400e" text-anchor="middle">3 / 7 Outright Wins (#1)</text>
+            </svg>
+          </div>
+
+          <div class="trace-grid">
+            <div class="trace-card">
+              <div class="trace-head">
+                <h4 class="trace-title">Benchmark Runner &amp; Evidence Pipeline</h4>
+                <span class="trace-code-badge">benchmarks/bap_benchmark.py :: run_bap_benchmarks() [L43]</span>
+              </div>
+              <p class="trace-row"><span class="trace-label rt">Real-Time Use:</span>Lets port engineers compare 7 dispatch strategies side-by-side on identical ship traffic before deploying one to a live Terminal Operating System (TOS).</p>
+              <p class="trace-row"><span class="trace-label does">What It Does:</span>Loads all 7 port instances, runs all 7 solvers independently (49 static + 12 dynamic runs = 61 total), verifies every schedule, and writes real CSV + JSON cache files.</p>
+              <p class="trace-row"><span class="trace-label why">Why Necessary:</span>Eliminates cherry-picking or hardcoded tables &mdash; every number on this website and in <code>proof.txt</code> comes directly from this live script.</p>
+            </div>
+            <div class="trace-card green">
+              <div class="trace-head">
+                <h4 class="trace-title">Unified Port Instance Library</h4>
+                <span class="trace-code-badge">problems/berth_allocation/instances.py :: get_all_bap_instances() [L352]</span>
+              </div>
+              <p class="trace-row"><span class="trace-label rt">Real-Time Use:</span>Models real container terminals (1,000m&ndash;1,500m docks, 20&ndash;30 rail cranes, 110m feeder ships up to 385m mega-ships).</p>
+              <p class="trace-row"><span class="trace-label does">What It Does:</span>Builds exact published test cases (<code>chen26_table10</code>, <code>chen26_n20/30</code>, <code>xu25_bacap_20/30/40</code>, <code>martin24_cbap_25</code>) with arrival times, lengths, yard targets, and crane limits.</p>
+              <p class="trace-row"><span class="trace-label why">Why Necessary:</span>Tests our solver across small, medium, and crowded 40-ship terminals across all three maritime problem types instead of one easy toy example.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 2: MARITIME LOGISTICS & 3 MATHEMATICAL MODELS -->
+        <!-- ================================================================ -->
+        <div class="panel-card" id="vf-s2">
+          <div class="story-chapter-header">
+            <span class="story-step-badge">S2</span>
+            <div>
+              <h2 class="panel-title">Section 2: What Maritime Logistics Problem &amp; 3 Math Models We Solve</h2>
+              <p class="panel-subtitle">
+                One single physics engine (<code>problems/berth_allocation/model.py</code>) powers all three real-world port models plus the universal cost formula and mathematical speed-limit (LB Eq. 19).
+              </p>
+            </div>
+          </div>
+
+          <div class="svg-diagram-box">
+            <svg viewBox="0 0 980 285" role="img" aria-label="Visual comparison of the 3 mathematical port models CBAP, C/T-V BACAP, and DCBAP plus the unified objective and lower bound">
+              <!-- Model A: CBAP -->
+              <rect x="12" y="14" width="306" height="176" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+              <rect x="12" y="14" width="306" height="32" rx="8" fill="#2563eb" />
+              <text x="165" y="35" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">MODEL A: CBAP (Shoreline Parking)</text>
+              <text x="26" y="66" font-size="11" font-weight="800" fill="#1e3a8a">Where it&rsquo;s used:</text>
+              <text x="26" y="82" font-size="10.5" fill="#334155">Terminals where truck distance to yard slows</text>
+              <text x="26" y="96" font-size="10.5" fill="#334155">unloading (<tspan font-family="monospace" font-weight="700">martin24_cbap_25</tspan>, N=25).</text>
+              <rect x="26" y="108" width="278" height="34" rx="5" fill="#ffffff" stroke="#bfdbfe" />
+              <text x="165" y="129" font-size="10.5" font-weight="700" fill="#1e40af" text-anchor="middle">h_i = (1 + &beta; &middot; |b_i &minus; b_i&#8304;|) &middot; h_i&#8304;</text>
+              <text x="26" y="160" font-size="10" font-weight="700" fill="#475569">Code: model.py :: effective_handling_time() [L144]</text>
+              <text x="26" y="176" font-size="10" fill="#334155">Farther from yard boxes &rarr; slower unloading!</text>
+
+              <!-- Model B: C/T-V BACAP -->
+              <rect x="337" y="14" width="306" height="176" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="2" />
+              <rect x="337" y="14" width="306" height="32" rx="8" fill="#0891b2" />
+              <text x="490" y="35" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">MODEL B: C/T-V BACAP (Berth + Cranes)</text>
+              <text x="351" y="66" font-size="11" font-weight="800" fill="#155e75">Where it&rsquo;s used:</text>
+              <text x="351" y="82" font-size="10.5" fill="#334155">Mega-ports sharing 20&ndash;30 rail cranes hour-by-</text>
+              <text x="351" y="96" font-size="10.5" fill="#334155">hour (<tspan font-family="monospace" font-weight="700">xu25_bacap_20/30/40</tspan>, N=20..40).</text>
+              <rect x="351" y="108" width="278" height="34" rx="5" fill="#ffffff" stroke="#a5f3fc" />
+              <text x="490" y="123" font-size="10" font-weight="700" fill="#0e7490" text-anchor="middle">10% safety gap: 0.10 &middot; max(L_i, L_j)</text>
+              <text x="490" y="137" font-size="10" font-weight="700" fill="#0e7490" text-anchor="middle">&sum; q_(i,&tau;) &ge; c_i  AND  &sum;_i q_(i,&tau;) &le; |Q|</text>
+              <text x="351" y="160" font-size="10" font-weight="700" fill="#475569">Code: model.py :: spatial_clearance() [L158]</text>
+              <text x="351" y="176" font-size="10" fill="#334155">Zero hull bumps + zero crane overload!</text>
+
+              <!-- Model C: DCBAP -->
+              <rect x="662" y="14" width="306" height="176" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+              <rect x="662" y="14" width="306" height="32" rx="8" fill="#d97706" />
+              <text x="815" y="35" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">MODEL C: DCBAP (Live Surprise Ships)</text>
+              <text x="676" y="66" font-size="11" font-weight="800" fill="#92400e">Where it&rsquo;s used:</text>
+              <text x="676" y="82" font-size="10.5" fill="#334155">Real-time storms/delays when surprise ships</text>
+              <text x="676" y="96" font-size="10.5" fill="#334155">show up mid-day (<tspan font-family="monospace" font-weight="700">chen26_table10/n20/n30</tspan>).</text>
+              <rect x="676" y="108" width="278" height="34" rx="5" fill="#ffffff" stroke="#fde68a" />
+              <text x="815" y="123" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">Status 0: LOCKED | Status 1: Departed</text>
+              <text x="815" y="137" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">Status 2: Movable | Status 3: New Arrival</text>
+              <text x="676" y="160" font-size="10" font-weight="700" fill="#475569">Code: solvers.py :: v_is_locked() [L1530]</text>
+              <text x="676" y="176" font-size="10" fill="#334155">Replans live without moving docked ships!</text>
+
+              <!-- Bottom Unified Objective + Lower Bound Bar -->
+              <rect x="12" y="206" width="956" height="68" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5" />
+              <text x="28" y="229" font-size="11.2" font-weight="800" fill="#0f172a">
+                UNIFIED COST SCORE (model.py :: compute_vessel_cost() [L194]):
+              </text>
+              <text x="456" y="229" font-size="11.2" font-weight="800" fill="#1d4ed8">
+                Z = &sum; w_i &middot; [ Wait Cost + Unloading Time Cost + Yard Truck Distance Cost ]
+              </text>
+              <text x="28" y="254" font-size="10.8" font-weight="700" fill="#065f46">
+                MATHEMATICAL SPEED LIMIT (model.py :: compute_analytical_lower_bound() [L220]):
+              </text>
+              <text x="518" y="254" font-size="10.8" fill="#334155">
+                Eq. (19) LB = best zero-traffic score. No legal schedule can beat LB!
+              </text>
+            </svg>
+          </div>
+
+          <div class="trace-grid cols-3">
+            <div class="trace-card">
+              <div class="trace-head">
+                <h4 class="trace-title">2D Non-Overlap Collision Check</h4>
+                <span class="trace-code-badge">model.py :: rectangles_conflict() [L169]</span>
+              </div>
+              <p class="trace-row"><span class="trace-label rt">Real-Time Use:</span>Prevents two 300-meter steel cargo ships from being assigned overlapping shoreline space at the same hour.</p>
+              <p class="trace-row"><span class="trace-label does">What It Does:</span>Treats every ship as a 2D rectangle (Shoreline Meters &times; Clock Hours) padded with 10% hull clearance and returns <code>True</code> if two rectangles touch.</p>
+              <p class="trace-row"><span class="trace-label why">Why Necessary:</span>Without exact 2D rectangle math, a solver could &ldquo;cheat&rdquo; by stacking two ships on top of each other to look artificially fast.</p>
+            </div>
+            <div class="trace-card cyan">
+              <div class="trace-head">
+                <h4 class="trace-title">Position-Dependent Unloading Speed</h4>
+                <span class="trace-code-badge">model.py :: effective_handling_time() [L144]</span>
+              </div>
+              <p class="trace-row"><span class="trace-label rt">Real-Time Use:</span>Captures real yard-truck travel delay when a ship is forced to dock 400m away from its container stacks.</p>
+              <p class="trace-row"><span class="trace-label does">What It Does:</span>Increases ship service hours linearly with <code>|b_i &minus; b_i^0|</code> using the exact formula from Martin-Iradi et al. (2024).</p>
+              <p class="trace-row"><span class="trace-label why">Why Necessary:</span>Forces smart algorithms to align ships with their matching yard stacks instead of dumping them anywhere empty.</p>
+            </div>
+            <div class="trace-card amber">
+              <div class="trace-head">
+                <h4 class="trace-title">Analytical Lower Bound Ruler</h4>
+                <span class="trace-code-badge">model.py :: compute_analytical_lower_bound() [L220]</span>
+              </div>
+              <p class="trace-row"><span class="trace-label rt">Real-Time Use:</span>Gives port managers an objective &ldquo;perfect world&rdquo; yardstick to measure how much congestion cost remains.</p>
+              <p class="trace-row"><span class="trace-label does">What It Does:</span>Implements Chen et al. (2026) Eq. (19) by placing each ship at zero wait, ideal berth <code>b_i^0</code>, and max cranes <code>q_max</code>.</p>
+              <p class="trace-row"><span class="trace-label why">Why Necessary:</span>Prunes hopeless branches inside Branch-and-Bound AND catches any buggy solver that reports an impossible cost below LB.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 3: 6 RESEARCH PAPERS + REEVO/VRPAGENT SYNTHESIS -->
+        <!-- ================================================================ -->
+        <div class="panel-card" id="vf-s3">
+          <div class="story-chapter-header">
+            <span class="story-step-badge green">S3</span>
+            <div>
+              <h2 class="panel-title">Section 3: Paper-by-Paper Synthesis &mdash; 6 Papers + ReEvo/VRPAgent &rarr; Exact Code Map</h2>
+              <p class="panel-subtitle">
+                Every single brick below traces one peer-reviewed paper directly to its exact function in our codebase, what it does in real time, and why we needed it.
+              </p>
+            </div>
+          </div>
+
+          <div class="svg-diagram-box">
+            <svg viewBox="0 0 980 230" role="img" aria-label="Flowchart showing 6 research papers merging through ReEvo and VRPAgent into our unified solver">
+              <defs>
+                <marker id="s3-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+                </marker>
+              </defs>
+
+              <!-- 6 Top Paper Nodes -->
+              <rect x="10" y="12" width="150" height="72" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.8" />
+              <text x="85" y="30" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">1. Guan &amp; Cheung &rsquo;04</text>
+              <text x="85" y="46" font-size="9.5" fill="#334155" text-anchor="middle">2D Rectangles + LB</text>
+              <text x="85" y="61" font-size="9.2" font-weight="700" fill="#1d4ed8" text-anchor="middle">model.py [L169, L220]</text>
+              <text x="85" y="75" font-size="9" fill="#475569" text-anchor="middle">+ Pairwise Swaps</text>
+
+              <rect x="172" y="12" width="150" height="72" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+              <text x="247" y="30" font-size="10.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">2. Lee et al. &rsquo;10</text>
+              <text x="247" y="46" font-size="9.5" fill="#334155" text-anchor="middle">Prop 3.1 Exact Corners</text>
+              <text x="247" y="61" font-size="9.2" font-weight="700" fill="#1d4ed8" text-anchor="middle">solvers.py [L333, L735]</text>
+              <text x="247" y="75" font-size="9" fill="#475569" text-anchor="middle">+ GRASP_2 Baseline</text>
+
+              <rect x="334" y="12" width="150" height="72" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" />
+              <text x="409" y="30" font-size="10.5" font-weight="800" fill="#92400e" text-anchor="middle">3. Martin-Iradi &rsquo;24</text>
+              <text x="409" y="46" font-size="9.5" fill="#334155" text-anchor="middle">ALNS Destroy/Repair</text>
+              <text x="409" y="61" font-size="9.2" font-weight="700" fill="#b45309" text-anchor="middle">solvers.py [L1009, L1025]</text>
+              <text x="409" y="75" font-size="9" fill="#475569" text-anchor="middle">+ Pos-Dep Handling</text>
+
+              <rect x="496" y="12" width="150" height="72" rx="6" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8" />
+              <text x="571" y="30" font-size="10.5" font-weight="800" fill="#155e75" text-anchor="middle">4. Xu et al. &rsquo;25</text>
+              <text x="571" y="46" font-size="9.5" fill="#334155" text-anchor="middle">3-Stage QC + 10% Gap</text>
+              <text x="571" y="61" font-size="9.2" font-weight="700" fill="#0e7490" text-anchor="middle">solvers.py [L117, L236]</text>
+              <text x="571" y="75" font-size="9" fill="#475569" text-anchor="middle">+ TGLS [L576]</text>
+
+              <rect x="658" y="12" width="150" height="72" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" />
+              <text x="733" y="30" font-size="10.5" font-weight="800" fill="#065f46" text-anchor="middle">5. Zou et al. &rsquo;25</text>
+              <text x="733" y="46" font-size="9.5" fill="#334155" text-anchor="middle">Release FIFP Priority</text>
+              <text x="733" y="61" font-size="9.2" font-weight="700" fill="#047857" text-anchor="middle">solvers.py [L908, L1514]</text>
+              <text x="733" y="75" font-size="9" fill="#475569" text-anchor="middle">+ I2HCSO Swarm</text>
+
+              <rect x="820" y="12" width="150" height="72" rx="6" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.8" />
+              <text x="895" y="30" font-size="10.5" font-weight="800" fill="#5b21b6" text-anchor="middle">6. Chen et al. &rsquo;26</text>
+              <text x="895" y="46" font-size="9.5" fill="#334155" text-anchor="middle">Event-Driven + UB-BB</text>
+              <text x="895" y="61" font-size="9.2" font-weight="700" fill="#6d28d9" text-anchor="middle">solvers.py [L1285, L1767]</text>
+              <text x="895" y="75" font-size="9" fill="#475569" text-anchor="middle">+ Table 10 Benchmark</text>
+
+              <!-- Connector lines to merge bus -->
+              <line x1="85" y1="84" x2="85" y2="108" stroke="#64748b" stroke-width="1.8" />
+              <line x1="247" y1="84" x2="247" y2="108" stroke="#2563eb" stroke-width="1.8" />
+              <line x1="409" y1="84" x2="409" y2="108" stroke="#d97706" stroke-width="1.8" />
+              <line x1="571" y1="84" x2="571" y2="108" stroke="#0891b2" stroke-width="1.8" />
+              <line x1="733" y1="84" x2="733" y2="108" stroke="#059669" stroke-width="1.8" />
+              <line x1="895" y1="84" x2="895" y2="108" stroke="#7c3aed" stroke-width="1.8" />
+              <line x1="85" y1="108" x2="895" y2="108" stroke="#1d4ed8" stroke-width="2.5" />
+              <line x1="490" y1="108" x2="490" y2="132" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#s3-arrow)" />
+
+              <!-- Unified ReEvo + VRPAgent Core Box -->
+              <rect x="85" y="136" width="810" height="80" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2.2" />
+              <text x="490" y="160" font-size="13" font-weight="800" fill="#065f46" text-anchor="middle">
+                REEVO + VRPAGENT DECOUPLED ARCHITECTURE (solvers.py :: solve_reevo_vrpagent_bap [L1534] + eval.py [L81])
+              </text>
+              <text x="490" y="182" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">
+                Hard Physics Stay Exact (3-Stage QC Decoder + 7-Rule Verifier) &bull; ReEvo/VRPAgent Evolves Smart Decision Intelligence!
+              </text>
+              <text x="490" y="202" font-size="10.5" fill="#334155" text-anchor="middle">
+                Fixes TSP-ACO ceiling (where 2-opt absorbed static priors &amp; corr[j][j]&equiv;1.0) by scoring rich 2D space-time-crane features!
+              </text>
+            </svg>
+          </div>
+
+          <div class="lego-grid">
+            <div class="lego-brick b1">
+              <div class="lego-brick-tag">Paper 1 &bull; Guan &amp; Cheung (2004)</div>
+              <h3 class="lego-brick-title">2D Rectangle Math &amp; Swaps</h3>
+              <p class="lego-brick-copy">
+                <strong>Code:</strong> <code>model.py:L169,L220</code> &amp; <code>solvers.py:L576</code>.<br />
+                <strong>Real-Time Use:</strong> Guarantees zero dock/time collisions.<br />
+                <strong>Why Necessary:</strong> Core geometric foundation of all berth scheduling.
+              </p>
+            </div>
+            <div class="lego-brick b2">
+              <div class="lego-brick-tag">Paper 2 &bull; Lee et al. (2010)</div>
+              <h3 class="lego-brick-title">Prop 3.1 Exact Corner Spots</h3>
+              <p class="lego-brick-copy">
+                <strong>Code:</strong> <code>solvers.py :: generate_candidate_berth_positions() [L333]</code>.<br />
+                <strong>Real-Time Use:</strong> Snaps ships flush to walls/neighbors instead of scanning 1,000 meters.<br />
+                <strong>Why Necessary:</strong> 10&times; faster search with provably optimal coordinates.
+              </p>
+            </div>
+            <div class="lego-brick b5">
+              <div class="lego-brick-tag">Paper 3 &bull; Martin-Iradi (2024)</div>
+              <h3 class="lego-brick-title">ALNS Jam Unpacker</h3>
+              <p class="lego-brick-copy">
+                <strong>Code:</strong> <code>solvers.py :: _shaw_relatedness() [L1009]</code> &amp; <code>_alns_destroy_and_repair() [L1025]</code>.<br />
+                <strong>Real-Time Use:</strong> Breaks rush-hour bottlenecks when 5 ships arrive together.<br />
+                <strong>Why Necessary:</strong> Escapes local dead-ends that greedy rules get trapped in.
+              </p>
+            </div>
+            <div class="lego-brick b4">
+              <div class="lego-brick-tag">Paper 4 &bull; Xu et al. (2025)</div>
+              <h3 class="lego-brick-title">3-Stage QC Decoder &amp; 10% Gap</h3>
+              <p class="lego-brick-copy">
+                <strong>Code:</strong> <code>solvers.py :: _allocate_time_variant_cranes_and_start() [L117]</code> &amp; <code>rectify_berth_offset_stage3() [L236]</code>.<br />
+                <strong>Real-Time Use:</strong> Shares 20&ndash;30 rail cranes hour-by-hour &amp; slides ships to yard.<br />
+                <strong>Why Necessary:</strong> Prevents crane overload and slashes truck driving by 83.5%.
+              </p>
+            </div>
+            <div class="lego-brick b6">
+              <div class="lego-brick-tag">Paper 5 &bull; Zou et al. (2025)</div>
+              <h3 class="lego-brick-title">Break First-Come Rule</h3>
+              <p class="lego-brick-copy">
+                <strong>Code:</strong> <code>solvers.py :: reevo_priority_key() [L1514]</code> &amp; <code>solve_i2hcso_zou2025() [L908]</code>.<br />
+                <strong>Real-Time Use:</strong> Lets heavy VIP/fast-turnaround ships skip slow congestion queues.<br />
+                <strong>Why Necessary:</strong> Proves FIFP loses 36%+ efficiency during peak port hours.
+              </p>
+            </div>
+            <div class="lego-brick b3">
+              <div class="lego-brick-tag">Paper 6 &bull; Chen et al. (2026)</div>
+              <h3 class="lego-brick-title">Live Event Replan &amp; UB-BB</h3>
+              <p class="lego-brick-copy">
+                <strong>Code:</strong> <code>solvers.py :: _branch_and_bound_window_polish() [L1285]</code> &amp; <code>compare_rolling_horizon_strategies() [L1767]</code>.<br />
+                <strong>Real-Time Use:</strong> Replans immediately on late arrivals while locking docked ships.<br />
+                <strong>Why Necessary:</strong> Gives exact math polish on tough windows &amp; safe real-time updates.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 4: 4-PHASE SOLVER CORE DESIGN -->
+        <!-- ================================================================ -->
+        <div class="panel-card" id="vf-s4">
+          <div class="story-chapter-header">
+            <span class="story-step-badge amber">S4</span>
+            <div>
+              <h2 class="panel-title">Section 4: Inside Our 4-Phase Super-Brain (<code>solve_reevo_vrpagent_bap</code>)</h2>
+              <p class="panel-subtitle">
+                Every single paper had one blind spot. Here is the exact 4-phase flow inside <code>problems/berth_allocation/solvers.py [L1534]</code> that closes all four blind spots in one standalone run.
+              </p>
+            </div>
+          </div>
+
+          <div class="svg-diagram-box">
+            <svg viewBox="0 0 980 250" role="img" aria-label="4-phase flowchart of solve_reevo_vrpagent_bap with exact line numbers and 7-rule verifier">
               <defs>
                 <marker id="flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
                   <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e40af" />
@@ -762,67 +1232,62 @@
               <text x="67" y="146" font-size="10.5" fill="#334155" text-anchor="middle">&bull; Cargo work</text>
               <text x="67" y="164" font-size="10.5" fill="#334155" text-anchor="middle">&bull; Yard target</text>
 
-              <!-- Arrow 0->1 -->
               <line x1="124" y1="122" x2="146" y2="122" stroke="#1e40af" stroke-width="2.5" marker-end="url(#flow-arrow)" />
 
-              <!-- STEP 1 -->
+              <!-- PHASE 1 -->
               <rect x="150" y="34" width="152" height="176" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
               <rect x="150" y="34" width="152" height="30" rx="8" fill="#2563eb" />
-              <text x="226" y="54" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">STEP 1: SORT &amp; SNAP</text>
+              <text x="226" y="54" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">PHASE 1: SORT &amp; SNAP</text>
               <text x="226" y="84" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">ReEvo VIP Order</text>
-              <text x="226" y="102" font-size="10.5" fill="#334155" text-anchor="middle">Rank urgent ships first</text>
-              <text x="226" y="122" font-size="10.5" fill="#334155" text-anchor="middle">+ Snap tight to corners</text>
-              <text x="226" y="140" font-size="10.5" fill="#334155" text-anchor="middle">(Prop 3.1 exact spots)</text>
-              <text x="226" y="160" font-size="10.5" fill="#334155" text-anchor="middle">+ Share 20 cranes/hr</text>
-              <rect x="164" y="174" width="124" height="24" rx="4" fill="#dbeafe" />
-              <text x="226" y="190" font-size="10" font-weight="700" fill="#1e40af" text-anchor="middle">From Lee + Chen + Xu</text>
+              <text x="226" y="102" font-size="10.5" fill="#334155" text-anchor="middle">Normalized weights</text>
+              <text x="226" y="120" font-size="10.5" fill="#334155" text-anchor="middle">+ Prop 3.1 corners</text>
+              <text x="226" y="138" font-size="10.5" fill="#334155" text-anchor="middle">+ Anti-sliver scorer</text>
+              <text x="226" y="156" font-size="10.5" fill="#334155" text-anchor="middle">+ 3-Stage QC decode</text>
+              <rect x="160" y="174" width="132" height="24" rx="4" fill="#dbeafe" />
+              <text x="226" y="190" font-size="9.5" font-weight="700" fill="#1e40af" text-anchor="middle">solvers.py L1475, L1514</text>
 
-              <!-- Arrow 1->2 -->
               <line x1="302" y1="122" x2="324" y2="122" stroke="#1e40af" stroke-width="2.5" marker-end="url(#flow-arrow)" />
 
-              <!-- STEP 2 -->
+              <!-- PHASE 2 -->
               <rect x="328" y="34" width="146" height="176" rx="8" fill="#faf5ff" stroke="#7c3aed" stroke-width="2" />
               <rect x="328" y="34" width="146" height="30" rx="8" fill="#7c3aed" />
-              <text x="401" y="54" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">STEP 2: RESCUE VIPs</text>
-              <text x="401" y="84" font-size="11" font-weight="700" fill="#5b21b6" text-anchor="middle">Critical-Delay Lift</text>
-              <text x="401" y="104" font-size="10.5" fill="#334155" text-anchor="middle">Spot the ship waiting</text>
-              <text x="401" y="120" font-size="10.5" fill="#334155" text-anchor="middle">the longest &amp; costing</text>
-              <text x="401" y="136" font-size="10.5" fill="#334155" text-anchor="middle">the most money, then</text>
-              <text x="401" y="152" font-size="10.5" fill="#334155" text-anchor="middle">move it up in line!</text>
-              <rect x="342" y="174" width="118" height="24" rx="4" fill="#ede9fe" />
-              <text x="401" y="190" font-size="10" font-weight="700" fill="#5b21b6" text-anchor="middle">Fast Delay Slash</text>
+              <text x="401" y="54" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">PHASE 2: RESCUE VIPs</text>
+              <text x="401" y="84" font-size="11" font-weight="700" fill="#5b21b6" text-anchor="middle">Bottleneck Lift</text>
+              <text x="401" y="104" font-size="10.5" fill="#334155" text-anchor="middle">Find top 4 ships</text>
+              <text x="401" y="120" font-size="10.5" fill="#334155" text-anchor="middle">farthest above Eq. 19</text>
+              <text x="401" y="136" font-size="10.5" fill="#334155" text-anchor="middle">LB &amp; promote them</text>
+              <text x="401" y="152" font-size="10.5" fill="#334155" text-anchor="middle">1&ndash;3 slots earlier!</text>
+              <rect x="340" y="174" width="122" height="24" rx="4" fill="#ede9fe" />
+              <text x="401" y="190" font-size="9.5" font-weight="700" fill="#5b21b6" text-anchor="middle">solvers.py L1534+</text>
 
-              <!-- Arrow 2->3 -->
               <line x1="474" y1="122" x2="496" y2="122" stroke="#1e40af" stroke-width="2.5" marker-end="url(#flow-arrow)" />
 
-              <!-- STEP 3 -->
+              <!-- PHASE 3 -->
               <rect x="500" y="34" width="148" height="176" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
               <rect x="500" y="34" width="148" height="30" rx="8" fill="#d97706" />
-              <text x="574" y="54" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">STEP 3: UNPACK JAMS</text>
-              <text x="574" y="84" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">ALNS Repack Loop</text>
-              <text x="574" y="104" font-size="10.5" fill="#334155" text-anchor="middle">Pull out 3&ndash;6 worst</text>
-              <text x="574" y="120" font-size="10.5" fill="#334155" text-anchor="middle">jammed ships and</text>
-              <text x="574" y="136" font-size="10.5" fill="#334155" text-anchor="middle">re-insert them into</text>
-              <text x="574" y="152" font-size="10.5" fill="#334155" text-anchor="middle">cleaner dock gaps!</text>
-              <rect x="514" y="174" width="120" height="24" rx="4" fill="#fef3c7" />
-              <text x="574" y="190" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">From Martin-Iradi 24</text>
+              <text x="574" y="54" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">PHASE 3: UNPACK JAMS</text>
+              <text x="574" y="84" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">ALNS Destroy/Repair</text>
+              <text x="574" y="104" font-size="10.5" fill="#334155" text-anchor="middle">Remove 3&ndash;6 jammed</text>
+              <text x="574" y="120" font-size="10.5" fill="#334155" text-anchor="middle">ships (Shaw/Cost)</text>
+              <text x="574" y="136" font-size="10.5" fill="#334155" text-anchor="middle">&amp; re-insert via</text>
+              <text x="574" y="152" font-size="10.5" fill="#334155" text-anchor="middle">Regret-2 / Strict Pack</text>
+              <rect x="512" y="174" width="124" height="24" rx="4" fill="#fef3c7" />
+              <text x="574" y="190" font-size="9.5" font-weight="700" fill="#92400e" text-anchor="middle">solvers.py L1025</text>
 
-              <!-- Arrow 3->4 -->
               <line x1="648" y1="122" x2="670" y2="122" stroke="#1e40af" stroke-width="2.5" marker-end="url(#flow-arrow)" />
 
-              <!-- STEP 4 -->
+              <!-- PHASE 4 -->
               <rect x="674" y="34" width="146" height="176" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="2" />
               <rect x="674" y="34" width="146" height="30" rx="8" fill="#0891b2" />
-              <text x="747" y="54" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">STEP 4: SLIDE &amp; PROVE</text>
-              <text x="747" y="84" font-size="11" font-weight="700" fill="#155e75" text-anchor="middle">Yard Polish + UB-BB</text>
+              <text x="747" y="54" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">PHASE 4: SLIDE &amp; PROVE</text>
+              <text x="747" y="84" font-size="11" font-weight="700" fill="#155e75" text-anchor="middle">TGLS + Exact UB-BB</text>
               <text x="747" y="104" font-size="10.5" fill="#334155" text-anchor="middle">Slide ships closer to</text>
-              <text x="747" y="120" font-size="10.5" fill="#334155" text-anchor="middle">their own yard boxes</text>
+              <text x="747" y="120" font-size="10.5" fill="#334155" text-anchor="middle">yard + swap pairs</text>
               <text x="747" y="136" font-size="10.5" fill="#334155" text-anchor="middle">+ exact Branch-and-</text>
-              <text x="747" y="152" font-size="10.5" fill="#334155" text-anchor="middle">Bound check (N&le;12)</text>
-              <rect x="688" y="174" width="118" height="24" rx="4" fill="#cffafe" />
-              <text x="747" y="190" font-size="10" font-weight="700" fill="#155e75" text-anchor="middle">From Zou + Chen 26</text>
+              <text x="747" y="152" font-size="10.5" fill="#334155" text-anchor="middle">Bound window polish</text>
+              <rect x="684" y="174" width="126" height="24" rx="4" fill="#cffafe" />
+              <text x="747" y="190" font-size="9.5" font-weight="700" fill="#155e75" text-anchor="middle">solvers.py L576, L1285</text>
 
-              <!-- Arrow 4->Referee -->
               <line x1="820" y1="122" x2="842" y2="122" stroke="#059669" stroke-width="2.5" marker-end="url(#flow-arrow-green)" />
 
               <!-- REFEREE GATE -->
@@ -831,48 +1296,67 @@
               <text x="908" y="54" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">7-RULE REFEREE</text>
               <text x="908" y="86" font-size="11" font-weight="800" fill="#065f46" text-anchor="middle">&check; Zero crashes</text>
               <text x="908" y="106" font-size="11" font-weight="800" fill="#065f46" text-anchor="middle">&check; 10% bumper</text>
-              <text x="908" y="126" font-size="11" font-weight="800" fill="#065f46" text-anchor="middle">&check; Cranes &le; 20</text>
-              <text x="908" y="146" font-size="11" font-weight="800" fill="#065f46" text-anchor="middle">&check; Locked safe</text>
+              <text x="908" y="126" font-size="11" font-weight="800" fill="#065f46" text-anchor="middle">&check; Cranes &le; |Q|</text>
+              <text x="908" y="146" font-size="10" font-weight="700" fill="#047857" text-anchor="middle">model.py [L249]</text>
               <rect x="858" y="168" width="100" height="30" rx="5" fill="#059669" />
               <text x="908" y="187" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">100% LEGAL</text>
 
-              <!-- Bottom loop note -->
-              <text x="490" y="234" font-size="11.5" font-weight="700" fill="#475569" text-anchor="middle">
-                Zero Peeking Rule: Every solver runs alone from scratch &mdash; our Super-Brain NEVER copies answers from any other algorithm!
+              <text x="490" y="234" font-size="11.2" font-weight="700" fill="#475569" text-anchor="middle">
+                Zero Peeking Rule: solve_reevo_vrpagent_bap() [L1534] has ZERO global cache &mdash; runs 100% standalone from scratch!
               </text>
             </svg>
           </div>
 
-          <div class="status-mini-grid">
-            <div class="status-mini-card locked">
-              <h4 class="status-mini-title">When Surprise Ships Arrive: Status 0 (LOCKED)</h4>
-              <p class="status-mini-copy">
-                Ships already tied to the dock with cranes unloading are <strong>LOCKED IN PLACE</strong>. Our brain never illegally shoves a docked ship!
-              </p>
+          <div class="trace-grid">
+            <div class="trace-card">
+              <div class="trace-head">
+                <h4 class="trace-title">Phase 1: Scale-Invariant Priority + Anti-Sliver Scorer</h4>
+                <span class="trace-code-badge">solvers.py :: reevo_priority_key() [L1514] &amp; reevo_spatiotemporal_insertion_scorer() [L1475]</span>
+              </div>
+              <p class="trace-row"><span class="trace-label rt">Real-Time Use:</span>Builds a clean, flush dock plan in milliseconds by keeping ships tight together so 385m mega-ships still find open waterfront.</p>
+              <p class="trace-row"><span class="trace-label does">What It Does:</span>Normalizes VIP weights (<code>w_i / mean_w</code>), tests 6 complementary priority orderings on exact Prop 3.1 corners, penalizes unusable &lt;110m &ldquo;dead slivers&rdquo;, and rewards flush (&le;25m) packing.</p>
+              <p class="trace-row"><span class="trace-label why">Why Necessary:</span>Without weight normalization, high-weight ports break arrival order; without the anti-sliver penalty, early ships chop the dock into tiny unusable strips.</p>
             </div>
-            <div class="status-mini-card movable">
-              <h4 class="status-mini-title">Status 2 (WAITING TO DOCK)</h4>
-              <p class="status-mini-copy">
-                Ships still at sea can gently slide their reserved spot (average shift only <strong>0.3 meters</strong>!) to open space for newcomers.
-              </p>
+            <div class="trace-card purple">
+              <div class="trace-head">
+                <h4 class="trace-title">Phase 2: Bottleneck Priority Elevation</h4>
+                <span class="trace-code-badge">solvers.py :: solve_reevo_vrpagent_bap() [L1534]</span>
+              </div>
+              <p class="trace-row"><span class="trace-label rt">Real-Time Use:</span>Prevents one expensive mega-vessel from sitting at anchorage burning fuel while smaller low-priority barges hog the quay.</p>
+              <p class="trace-row"><span class="trace-label does">What It Does:</span>Measures every ship&rsquo;s excess cost over its ideal Eq. (19) LB, picks the 4 worst bottleneck ships, and tries promoting each 1&ndash;3 spots earlier in line.</p>
+              <p class="trace-row"><span class="trace-label why">Why Necessary:</span>Single-pass greedy decoders cannot see downstream queue pile-ups; targeted promotion slashes worst-case ship wait immediately.</p>
             </div>
-            <div class="status-mini-card surprise">
-              <h4 class="status-mini-title">Status 3 (SURPRISE ARRIVAL!)</h4>
-              <p class="status-mini-copy">
-                Instead of waiting 6 hours for a clock alarm, our Event-Driven brain replans <strong>instantly</strong>: cuts dynamic cost from <strong>6530.1 &rarr; 3267.7</strong>!
-              </p>
+            <div class="trace-card amber">
+              <div class="trace-head">
+                <h4 class="trace-title">Phase 3: Adaptive Large Neighborhood Repacking</h4>
+                <span class="trace-code-badge">solvers.py :: _alns_destroy_and_repair() [L1025]</span>
+              </div>
+              <p class="trace-row"><span class="trace-label rt">Real-Time Use:</span>Re-organizes whole rush-hour arrival waves (3&ndash;6 overlapping ships) when simple pairwise swaps are too small to untangle a jam.</p>
+              <p class="trace-row"><span class="trace-label does">What It Does:</span>Removes clusters of jammed ships (<code>cost_time</code>, <code>shaw</code>, <code>spatiotemporal_cluster</code>) and re-inserts them via <code>regret_2</code> &amp; <code>strict_packing</code> under Simulated Annealing.</p>
+              <p class="trace-row"><span class="trace-label why">Why Necessary:</span>Moves multiple ships simultaneously out of a congested basin &mdash; the main reason we beat HMA, GRASP, and I2HCSO on tough 20&ndash;30 ship docks.</p>
+            </div>
+            <div class="trace-card cyan">
+              <div class="trace-head">
+                <h4 class="trace-title">Phase 4: Dual-Scorer TGLS + Exact UB-BB Window Polish</h4>
+                <span class="trace-code-badge">solvers.py :: target_guided_local_search() [L576] &amp; _branch_and_bound_window_polish() [L1285]</span>
+              </div>
+              <p class="trace-row"><span class="trace-label rt">Real-Time Use:</span>Fine-tunes final berthing meters next to container stacks and proves the best local ship sequence in the busiest 4-ship time window.</p>
+              <p class="trace-row"><span class="trace-label does">What It Does:</span>Runs ejection-reinsertion + horizontal yard sliding (<code>rectify_berth_offset_stage3()</code> [L236]), then feeds our tight Upper Bound into Depth-First Branch-and-Bound pruned by LB Eq. (19).</p>
+              <p class="trace-row"><span class="trace-label why">Why Necessary:</span>Squeezes out the last 3&ndash;8% of hidden delay and yard-haul distance that purely random heuristics leave behind.</p>
             </div>
           </div>
         </div>
 
-        <!-- CHAPTER 4: THE REAL SCOREBOARD & 5-STAMP PROOF -->
-        <div class="panel-card">
+        <!-- ================================================================ -->
+        <!-- SECTION 5: VERIFIED RESULTS & DYNAMIC ROLLING-HORIZON -->
+        <!-- ================================================================ -->
+        <div class="panel-card" id="vf-s5">
           <div class="story-chapter-header">
-            <span class="story-step-badge slate">4</span>
+            <span class="story-step-badge slate">S5</span>
             <div>
-              <h2 class="panel-title">Chapter 4: The Real Scoreboard &amp; 5-Stamp &ldquo;Nothing Is Fake&rdquo; Proof</h2>
+              <h2 class="panel-title">Section 5: Verified Scoreboard (7&times;7 Static) &amp; Event-Driven Live Replanning (DCBAP)</h2>
               <p class="panel-subtitle">
-                Lower score = faster harbor, less waiting, shorter truck driving! Every single bar below was computed live by running <code>python3 benchmarks/bap_benchmark.py</code> across all 7 port tests (165 ships total).
+                Every bar and timeline below comes straight from live runs of <code>benchmarks/bap_benchmark.py [L43]</code> and <code>solvers.py :: compare_rolling_horizon_strategies() [L1767]</code>.
               </p>
             </div>
           </div>
@@ -880,46 +1364,38 @@
           <div class="svg-diagram-box">
             <svg viewBox="0 0 980 295" role="img" aria-label="Horizontal bar chart comparing all 7 berth allocation solvers from FIFP 7873.18 down to Ours 4400.26">
               <text x="16" y="24" font-size="13" font-weight="800" fill="#0f172a">
-                AVERAGE PORT COST ACROSS ALL 7 BENCHMARKS (SHORTER BAR = BETTER &amp; FASTER PORT!)
+                5A. AVERAGE PORT COST ACROSS ALL 7 BENCHMARKS (SHORTER BAR = FASTER &amp; CHEAPER PORT!)
               </text>
 
-              <!-- Grid guide -->
               <line x1="250" y1="38" x2="250" y2="262" stroke="#cbd5e1" stroke-width="1.5" />
               <line x1="430" y1="38" x2="430" y2="262" stroke="#e2e8f0" stroke-dasharray="4,4" />
               <line x1="610" y1="38" x2="610" y2="262" stroke="#e2e8f0" stroke-dasharray="4,4" />
               <line x1="790" y1="38" x2="790" y2="262" stroke="#e2e8f0" stroke-dasharray="4,4" />
 
-              <!-- Row 1: FIFP 7873.18 (max width 540px at 8000 => 531px) -->
               <text x="240" y="61" font-size="12" font-weight="700" fill="#475569" text-anchor="end">FIFP (First-Come Baseline)</text>
               <rect x="250" y="45" width="531" height="24" rx="4" fill="#ef4444" />
               <text x="791" y="61" font-size="12" font-weight="800" fill="#b91c1c">7873.18 &bull; 0/7 wins</text>
 
-              <!-- Row 2: UB-BB 4721.20 (319px) -->
               <text x="240" y="93" font-size="12" font-weight="700" fill="#475569" text-anchor="end">UB-BB (Chen 2026)</text>
               <rect x="250" y="77" width="319" height="24" rx="4" fill="#94a3b8" />
               <text x="579" y="93" font-size="12" font-weight="700" fill="#334155">4721.20 &bull; 0/7 wins (&minus;31.4%)</text>
 
-              <!-- Row 3: GRASP_2 4554.16 (307px) -->
               <text x="240" y="125" font-size="12" font-weight="700" fill="#475569" text-anchor="end">GRASP_2 (Lee 2010)</text>
               <rect x="250" y="109" width="307" height="24" rx="4" fill="#64748b" />
               <text x="567" y="125" font-size="12" font-weight="700" fill="#334155">4554.16 &bull; 0/7 wins (&minus;32.7%)</text>
 
-              <!-- Row 4: I2HCSO 4506.70 (304px) -->
               <text x="240" y="157" font-size="12" font-weight="700" fill="#475569" text-anchor="end">I2HCSO (Zou 2025)</text>
               <rect x="250" y="141" width="304" height="24" rx="4" fill="#64748b" />
               <text x="564" y="157" font-size="12" font-weight="700" fill="#334155">4506.70 &bull; 2/7 wins (&minus;33.8%)</text>
 
-              <!-- Row 5: HMA 4486.08 (303px) -->
               <text x="240" y="189" font-size="12" font-weight="700" fill="#475569" text-anchor="end">HMA (Xu 2025)</text>
               <rect x="250" y="173" width="303" height="24" rx="4" fill="#475569" />
               <text x="563" y="189" font-size="12" font-weight="700" fill="#334155">4486.08 &bull; 1/7 wins (&minus;34.0%)</text>
 
-              <!-- Row 6: ALNS 4436.58 (299px) -->
               <text x="240" y="221" font-size="12" font-weight="700" fill="#1e40af" text-anchor="end">ALNS (Martin-Iradi 2024)</text>
               <rect x="250" y="205" width="299" height="24" rx="4" fill="#3b82f6" />
               <text x="559" y="221" font-size="12" font-weight="700" fill="#1e40af">4436.58 &bull; 1/7 wins (&minus;32.9%)</text>
 
-              <!-- Row 7: OURS 4400.26 (297px) -->
               <rect x="12" y="234" width="956" height="32" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" />
               <text x="240" y="254" font-size="12" font-weight="800" fill="#065f46" text-anchor="end">ReEvo-VRPAgent (OURS)</text>
               <rect x="250" y="238" width="297" height="24" rx="4" fill="#059669" />
@@ -934,47 +1410,645 @@
             </svg>
           </div>
 
-          <div class="proof-stamp-grid">
-            <div class="proof-stamp">
-              <div class="proof-stamp-badge">PROOF STAMP #1</div>
-              <h4 class="proof-stamp-title">100% Alone (No Peeking)</h4>
-              <p class="proof-stamp-copy">
-                Ran in a brand-new computer process by itself on <code>xu25_bacap_20</code>: got <strong>3194.80</strong> (beat every paper by &gt;202 pts!).
+          <div class="svg-diagram-box">
+            <svg viewBox="0 0 980 215" role="img" aria-label="Dynamic Rolling Horizon Event-Driven Replanning comparison on xu25_bacap_20 and chen26_table10">
+              <defs>
+                <marker id="rh-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+                </marker>
+              </defs>
+              <text x="16" y="24" font-size="13" font-weight="800" fill="#0f172a">
+                5B. REAL-TIME SURPRISE SHIP REPLANNING (solvers.py :: compare_rolling_horizon_strategies() [L1767])
+              </text>
+
+              <!-- 3-step event loop on left -->
+              <rect x="16" y="42" width="144" height="154" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8" />
+              <text x="88" y="66" font-size="11" font-weight="800" fill="#991b1b" text-anchor="middle">STATUS 0: LOCKED</text>
+              <text x="88" y="88" font-size="10" fill="#334155" text-anchor="middle">Already tied to dock</text>
+              <text x="88" y="104" font-size="10" fill="#334155" text-anchor="middle">&amp; cranes unloading.</text>
+              <rect x="28" y="124" width="120" height="54" rx="5" fill="#ffffff" stroke="#fecaca" />
+              <text x="88" y="146" font-size="10.5" font-weight="800" fill="#dc2626" text-anchor="middle">0.0m Shift!</text>
+              <text x="88" y="164" font-size="9.5" fill="#475569" text-anchor="middle">Cranes &amp; berth frozen</text>
+
+              <line x1="160" y1="119" x2="184" y2="119" stroke="#059669" stroke-width="2.2" marker-end="url(#rh-arrow)" />
+
+              <rect x="188" y="42" width="166" height="154" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" />
+              <text x="271" y="66" font-size="11" font-weight="800" fill="#92400e" text-anchor="middle">STATUS 2 + 3 EVENT</text>
+              <text x="271" y="88" font-size="10" fill="#334155" text-anchor="middle">New ship arrives!</text>
+              <text x="271" y="104" font-size="10" fill="#334155" text-anchor="middle">Instant trigger (no 6h</text>
+              <text x="271" y="120" font-size="10" fill="#334155" text-anchor="middle">clock delay!).</text>
+              <rect x="200" y="134" width="142" height="44" rx="5" fill="#ffffff" stroke="#fde68a" />
+              <text x="271" y="153" font-size="10" font-weight="800" fill="#b45309" text-anchor="middle">Re-optimizes unberthed</text>
+              <text x="271" y="169" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">ships safely around locks</text>
+
+              <line x1="354" y1="119" x2="378" y2="119" stroke="#059669" stroke-width="2.2" marker-end="url(#rh-arrow)" />
+
+              <!-- Comparison Table Box on right -->
+              <rect x="382" y="42" width="582" height="154" rx="8" fill="#ffffff" stroke="#059669" stroke-width="2" />
+              <rect x="382" y="42" width="582" height="30" rx="8" fill="#ecfdf5" />
+              <text x="673" y="62" font-size="11.5" font-weight="800" fill="#065f46" text-anchor="middle">
+                LIVE DYNAMIC TEST ON xu25_bacap_20 (6 Surprise Arrival Triggers, 100% Feasible)
+              </text>
+
+              <text x="402" y="96" font-size="11.5" font-weight="700" fill="#b91c1c">NR-FIFP (No Replan):</text>
+              <text x="580" y="96" font-size="11.5" font-weight="800" fill="#b91c1c">Obj 6530.10 &bull; Offset 3490m</text>
+
+              <text x="402" y="126" font-size="11.5" font-weight="700" fill="#1e40af">EDBB-Chen26 (Paper 6):</text>
+              <text x="580" y="126" font-size="11.5" font-weight="800" fill="#1e40af">Obj 3503.20 &bull; Offset 330m &bull; Shift 6.1m</text>
+
+              <rect x="394" y="142" width="558" height="40" rx="6" fill="#ecfdf5" stroke="#059669" />
+              <text x="406" y="166" font-size="12" font-weight="800" fill="#065f46">ReEvo-ED-UB-BB (OURS):</text>
+              <text x="580" y="166" font-size="12" font-weight="800" fill="#065f46">
+                Obj 3267.70 (&minus;235.5!) &bull; Offset 150m &bull; Shift 0.3m!
+              </text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 6: OPERATIONAL TERMINAL AUDIT (HOW SHIPS & CRANES MOVE) -->
+        <!-- ================================================================ -->
+        <div class="panel-card" id="vf-s6">
+          <div class="story-chapter-header">
+            <span class="story-step-badge">S6</span>
+            <div>
+              <h2 class="panel-title">Section 6: Real Ship &amp; Crane Operational Audit (Before vs. After on 3 Terminals)</h2>
+              <p class="panel-subtitle">
+                Concrete physical improvements experienced by actual container vessels &mdash; less anchorage fuel burn, shorter yard-truck trips, and safe 20/20 crane teamwork.
               </p>
             </div>
-            <div class="proof-stamp">
-              <div class="proof-stamp-badge">PROOF STAMP #2</div>
-              <h4 class="proof-stamp-title">Surprise Random Ships</h4>
-              <p class="proof-stamp-copy">
-                Tested on 18 brand-new random ships (<code>seed=2026</code>) never seen before: slashed cost <strong>9520.6 &rarr; 7481.8</strong> (&minus;21.4%).
+          </div>
+
+          <div class="svg-diagram-box">
+            <svg viewBox="0 0 980 235" role="img" aria-label="Before and after operational harbor audit across chen26_table10, chen26_n30, and xu25_bacap_20">
+              <!-- Card 1: Table 10 -->
+              <rect x="12" y="14" width="306" height="206" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+              <rect x="12" y="14" width="306" height="34" rx="8" fill="#eff6ff" />
+              <text x="165" y="36" font-size="12" font-weight="800" fill="#1e3a8a" text-anchor="middle">1. chen26_table10 (10 Ships)</text>
+              <text x="28" y="68" font-size="11" font-weight="700" fill="#dc2626">OLD FIFP: Obj 226.89 &bull; Max Wait 12.0h</text>
+              <text x="28" y="88" font-size="11" font-weight="800" fill="#059669">OURS: Obj 165.30 &bull; Max Wait 7.5h</text>
+              <rect x="28" y="102" width="274" height="52" rx="6" fill="#f0fdf4" stroke="#a7f3d0" />
+              <text x="165" y="122" font-size="11.5" font-weight="800" fill="#065f46" text-anchor="middle">&minus;37.5% Worst-Case Wait Time</text>
+              <text x="165" y="142" font-size="11.5" font-weight="800" fill="#065f46" text-anchor="middle">&minus;72.6% Yard Offset (1770m &rarr; 485m)</text>
+              <text x="28" y="176" font-size="10.5" fill="#334155">Zero-Wait Ships: 6/10 &rarr; 7/10 ships dock</text>
+              <text x="28" y="192" font-size="10.5" fill="#334155">the exact minute they arrive!</text>
+              <text x="28" y="210" font-size="9.5" font-weight="700" fill="#475569">Code: instances.py :: build_chen26_table10() [L53]</text>
+
+              <!-- Card 2: chen26_n30 -->
+              <rect x="337" y="14" width="306" height="206" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="2" />
+              <rect x="337" y="14" width="306" height="34" rx="8" fill="#faf5ff" />
+              <text x="490" y="36" font-size="12" font-weight="800" fill="#5b21b6" text-anchor="middle">2. chen26_n30 (30 Ships Busy Port)</text>
+              <text x="353" y="68" font-size="11" font-weight="700" fill="#dc2626">OLD FIFP: Obj 3361.28 &bull; Wait 1516.5h</text>
+              <text x="353" y="88" font-size="11" font-weight="800" fill="#059669">OURS: Obj 2535.78 &bull; Wait 1166.0h</text>
+              <rect x="353" y="102" width="274" height="52" rx="6" fill="#faf5ff" stroke="#ddd6fe" />
+              <text x="490" y="122" font-size="11.5" font-weight="800" fill="#5b21b6" text-anchor="middle">Saves 350.5 Ship-Hours at Sea!</text>
+              <text x="490" y="142" font-size="11.5" font-weight="800" fill="#5b21b6" text-anchor="middle">Cuts 5,520m of Truck Distance!</text>
+              <text x="353" y="176" font-size="10.5" fill="#334155">Beats all 6 literature baselines outright</text>
+              <text x="353" y="192" font-size="10.5" fill="#334155">under severe multi-day congestion.</text>
+              <text x="353" y="210" font-size="9.5" font-weight="700" fill="#475569">Code: instances.py :: _generate_chen26_instance() [L121]</text>
+
+              <!-- Card 3: xu25_bacap_20 -->
+              <rect x="662" y="14" width="306" height="206" rx="8" fill="#ffffff" stroke="#059669" stroke-width="2" />
+              <rect x="662" y="14" width="306" height="34" rx="8" fill="#ecfdf5" />
+              <text x="815" y="36" font-size="12" font-weight="800" fill="#065f46" text-anchor="middle">3. xu25_bacap_20 (20 Ships, 20 QCs)</text>
+              <text x="678" y="68" font-size="11" font-weight="700" fill="#dc2626">OLD FIFP: Obj 6530.10 &bull; Offset 3490m</text>
+              <text x="678" y="88" font-size="11" font-weight="800" fill="#059669">OURS: Obj 3194.80 &bull; Offset 340m</text>
+              <rect x="678" y="102" width="274" height="52" rx="6" fill="#ecfdf5" stroke="#a7f3d0" />
+              <text x="815" y="122" font-size="11.5" font-weight="800" fill="#065f46" text-anchor="middle">&minus;51.08% Cost (&gt;202 pts ahead of ALL!)</text>
+              <text x="815" y="142" font-size="11.5" font-weight="800" fill="#065f46" text-anchor="middle">&minus;90.3% Yard Offset &bull; Peak 20/20 Cranes</text>
+              <text x="678" y="176" font-size="10.5" fill="#334155">Completes entire 20-ship fleet 22 hours</text>
+              <text x="678" y="192" font-size="10.5" fill="#334155">faster (167h &rarr; 145h) with zero overload.</text>
+              <text x="678" y="210" font-size="9.5" font-weight="700" fill="#475569">Code: solvers.py :: _allocate_time_variant_cranes [L117]</text>
+            </svg>
+          </div>
+
+          <div class="trace-grid">
+            <div class="trace-card green">
+              <div class="trace-head">
+                <h4 class="trace-title">Time-Variant Hourly Crane Allocator</h4>
+                <span class="trace-code-badge">solvers.py :: _allocate_time_variant_cranes_and_start() [L117]</span>
+              </div>
+              <p class="trace-row"><span class="trace-label rt">Real-Time Use:</span>Automatically shifts idle rail cranes from finished ships onto newly arrived mega-ships hour-by-hour without exceeding the 20&ndash;30 crane limit.</p>
+              <p class="trace-row"><span class="trace-label does">What It Does:</span>Scans the hourly crane usage array (<code>_build_used_cranes_profile()</code> [L104]) and assigns exact integer cranes <code>q_{i,&tau;}</code> in <code>[q_min, q_max]</code> until cargo workload <code>c_i</code> hits 0.</p>
+              <p class="trace-row"><span class="trace-label why">Why Necessary:</span>Static crane assignment leaves expensive cranes sitting idle while neighboring ships wait; dynamic hourly allocation unlocks 20/20 utilization.</p>
+            </div>
+            <div class="trace-card cyan">
+              <div class="trace-head">
+                <h4 class="trace-title">Stage-3 Horizontal Yard-Slide Rectifier</h4>
+                <span class="trace-code-badge">solvers.py :: rectify_berth_offset_stage3() [L236]</span>
+              </div>
+              <p class="trace-row"><span class="trace-label rt">Real-Time Use:</span>Cuts diesel burn and yard-truck traffic jams inside the port by parking every ship directly opposite its own container yard block.</p>
+              <p class="trace-row"><span class="trace-label does">What It Does:</span>After timing and cranes are fixed, calculates the safe left/right free interval between concurrent neighbors and slides <code>b_i</code> as close as possible to <code>b_i^0</code>.</p>
+              <p class="trace-row"><span class="trace-label why">Why Necessary:</span>Responsible for shrinking average berth offset from <code>5694.3m</code> (FIFP) all the way down to <code>942.1m</code> (#1 lowest across all 7 solvers!).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 7: 5-GATE LEGITIMACY PROOF PIPELINE -->
+        <!-- ================================================================ -->
+        <div class="panel-card" id="vf-s7">
+          <div class="story-chapter-header">
+            <span class="story-step-badge green">S7</span>
+            <div>
+              <h2 class="panel-title">Section 7: 5-Gate &ldquo;Nothing Is Fake&rdquo; Legitimacy Proof Pipeline</h2>
+              <p class="panel-subtitle">
+                Every claim in <code>proof.txt</code> passes five independent mathematical, isolation, generalization, unit-test, and cryptographic gates &mdash; with live commands your professor can run right in front of you.
               </p>
             </div>
-            <div class="proof-stamp">
-              <div class="proof-stamp-badge">PROOF STAMP #3</div>
-              <h4 class="proof-stamp-title">61 / 61 Legal Schedules</h4>
-              <p class="proof-stamp-copy">
-                Every single run (49 static + 12 live replans) passed all <strong>7 physics &amp; safety checks</strong> with zero ship collisions.
+          </div>
+
+          <div class="svg-diagram-box">
+            <svg viewBox="0 0 980 205" role="img" aria-label="5-gate anti-cheat legitimacy verification pipeline from 7-rule verifier to SHA-256 fingerprints">
+              <defs>
+                <marker id="g-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+                </marker>
+              </defs>
+
+              <!-- Gate 1 -->
+              <rect x="10" y="20" width="174" height="164" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+              <rect x="10" y="20" width="174" height="28" rx="8" fill="#059669" />
+              <text x="97" y="39" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">GATE 1: 7-RULE REFEREE</text>
+              <text x="97" y="66" font-size="10" font-weight="700" fill="#065f46" text-anchor="middle">model.py [L249]</text>
+              <text x="97" y="88" font-size="10" fill="#334155" text-anchor="middle">Checks C1&ndash;C7 physics:</text>
+              <text x="97" y="104" font-size="10" fill="#334155" text-anchor="middle">non-overlap, 10% gap,</text>
+              <text x="97" y="120" font-size="10" fill="#334155" text-anchor="middle">cranes &le; |Q|, locks.</text>
+              <rect x="24" y="140" width="146" height="30" rx="5" fill="#ffffff" stroke="#059669" />
+              <text x="97" y="159" font-size="10.5" font-weight="800" fill="#047857" text-anchor="middle">61 / 61 PASS (100%)</text>
+
+              <line x1="184" y1="102" x2="204" y2="102" stroke="#059669" stroke-width="2.2" marker-end="url(#g-arrow)" />
+
+              <!-- Gate 2 -->
+              <rect x="208" y="20" width="174" height="164" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+              <rect x="208" y="20" width="174" height="28" rx="8" fill="#2563eb" />
+              <text x="295" y="39" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">GATE 2: ZERO PEEKING</text>
+              <text x="295" y="66" font-size="10" font-weight="700" fill="#1e40af" text-anchor="middle">solvers.py [L1534]</text>
+              <text x="295" y="88" font-size="10" fill="#334155" text-anchor="middle">Fresh isolated Python</text>
+              <text x="295" y="104" font-size="10" fill="#334155" text-anchor="middle">run with ZERO shared</text>
+              <text x="295" y="120" font-size="10" fill="#334155" text-anchor="middle">global cache or pool.</text>
+              <rect x="222" y="140" width="146" height="30" rx="5" fill="#ffffff" stroke="#2563eb" />
+              <text x="295" y="159" font-size="10.5" font-weight="800" fill="#1d4ed8" text-anchor="middle">xu25 = 3194.80 True</text>
+
+              <line x1="382" y1="102" x2="402" y2="102" stroke="#059669" stroke-width="2.2" marker-end="url(#g-arrow)" />
+
+              <!-- Gate 3 -->
+              <rect x="406" y="20" width="174" height="164" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+              <rect x="406" y="20" width="174" height="28" rx="8" fill="#d97706" />
+              <text x="493" y="39" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">GATE 3: UNSEEN SHIPS</text>
+              <text x="493" y="66" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">seed=2026 (18 ships)</text>
+              <text x="493" y="88" font-size="10" fill="#334155" text-anchor="middle">Brand-new random port</text>
+              <text x="493" y="104" font-size="10" fill="#334155" text-anchor="middle">never seen in design:</text>
+              <text x="493" y="120" font-size="10" fill="#334155" text-anchor="middle">9520.6 &rarr; 7481.75!</text>
+              <rect x="420" y="140" width="146" height="30" rx="5" fill="#ffffff" stroke="#d97706" />
+              <text x="493" y="159" font-size="10.5" font-weight="800" fill="#b45309" text-anchor="middle">&minus;21.4% &amp; 100% Legal</text>
+
+              <line x1="580" y1="102" x2="600" y2="102" stroke="#059669" stroke-width="2.2" marker-end="url(#g-arrow)" />
+
+              <!-- Gate 4 -->
+              <rect x="604" y="20" width="174" height="164" rx="8" fill="#faf5ff" stroke="#7c3aed" stroke-width="2" />
+              <rect x="604" y="20" width="174" height="28" rx="8" fill="#7c3aed" />
+              <text x="691" y="39" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">GATE 4: UNIT TESTS</text>
+              <text x="691" y="66" font-size="10" font-weight="700" fill="#5b21b6" text-anchor="middle">test_bap_correctness</text>
+              <text x="691" y="88" font-size="10" fill="#334155" text-anchor="middle">Automated unittest</text>
+              <text x="691" y="104" font-size="10" fill="#334155" text-anchor="middle">checks LBs, feasibility,</text>
+              <text x="691" y="120" font-size="10" fill="#334155" text-anchor="middle">sandbox &amp; DCBAP.</text>
+              <rect x="618" y="140" width="146" height="30" rx="5" fill="#ffffff" stroke="#7c3aed" />
+              <text x="691" y="159" font-size="10.5" font-weight="800" fill="#6d28d9" text-anchor="middle">5 / 5 TESTS PASSED</text>
+
+              <line x1="778" y1="102" x2="798" y2="102" stroke="#059669" stroke-width="2.2" marker-end="url(#g-arrow)" />
+
+              <!-- Gate 5 -->
+              <rect x="802" y="20" width="168" height="164" rx="8" fill="#f8fafc" stroke="#0f172a" stroke-width="2" />
+              <rect x="802" y="20" width="168" height="28" rx="8" fill="#0f172a" />
+              <text x="886" y="39" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">GATE 5: SHA-256 LOCK</text>
+              <text x="886" y="66" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">5 Core Python Files</text>
+              <text x="886" y="88" font-size="9.5" fill="#334155" text-anchor="middle">model: 33b78bb6</text>
+              <text x="886" y="104" font-size="9.5" fill="#334155" text-anchor="middle">solvers: fe585d2d</text>
+              <text x="886" y="120" font-size="9.5" fill="#334155" text-anchor="middle">bench: 90ed1cf5</text>
+              <rect x="816" y="140" width="140" height="30" rx="5" fill="#059669" />
+              <text x="886" y="159" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">TAMPER-PROOF</text>
+            </svg>
+          </div>
+
+          <div class="trace-grid">
+            <div class="trace-card green">
+              <div class="trace-head">
+                <h4 class="trace-title">Independent 7-Constraint Mathematical Referee</h4>
+                <span class="trace-code-badge">problems/berth_allocation/model.py :: verify_schedule() [L249]</span>
+              </div>
+              <p class="trace-row"><span class="trace-label rt">Real-Time Use:</span>Acts as a safety interlock before any computer-generated schedule is ever handed to harbor pilots or crane operators.</p>
+              <p class="trace-row"><span class="trace-label does">What It Does:</span>Independently audits all 7 hard rules (completeness, arrival physics, quay bounds, workload, locked vessels, pairwise 2D non-overlap + 10% clearance, hourly crane capacity).</p>
+              <p class="trace-row"><span class="trace-label why">Why Necessary:</span>Separates solver logic from safety checking &mdash; even if a new heuristic has a bug, this verifier instantly rejects illegal schedules.</p>
+            </div>
+            <div class="trace-card purple">
+              <div class="trace-head">
+                <h4 class="trace-title">Automated Regression &amp; Legitimacy Test Suite</h4>
+                <span class="trace-code-badge">problems/berth_allocation/tests/test_bap_correctness.py :: TestBerthAllocationSystem [L29]</span>
+              </div>
+              <p class="trace-row"><span class="trace-label rt">Real-Time Use:</span>Continuous Quality Gate (CI) verifying every code edit preserves 100% mathematical validity and performance superiority over FIFP.</p>
+              <p class="trace-row"><span class="trace-label does">What It Does:</span>Runs 5 automated unit tests validating all 7 instances, analytical lower bounds, all 7 solvers, custom heuristic sandbox, and Chen (2026) rolling horizon.</p>
+              <p class="trace-row"><span class="trace-label why">Why Necessary:</span>Proves reproducibility in one terminal command (<code>python3 -m unittest discover -s problems/berth_allocation/tests -v</code> &rarr; 5/5 OK).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- SECTION 8: HONEST LIMITATIONS & FUTURE RESEARCH ROADMAP -->
+        <!-- ================================================================ -->
+        <div class="panel-card" id="vf-s8">
+          <div class="story-chapter-header">
+            <span class="story-step-badge slate">S8</span>
+            <div>
+              <h2 class="panel-title">Section 8: Honest Limitations &amp; 3-Track Future Research Roadmap</h2>
+              <p class="panel-subtitle">
+                True scientists clearly state where an algorithm can still improve &mdash; and build the exact hooks needed for the next publication step.
               </p>
             </div>
-            <div class="proof-stamp">
-              <div class="proof-stamp-badge">PROOF STAMP #4</div>
-              <h4 class="proof-stamp-title">Real Meter &amp; Crane Logs</h4>
-              <p class="proof-stamp-copy">
-                Every ship outputs exact meter spot <code>b_i</code>, dock clock <code>[t_s, t_e]</code>, and hourly cranes up to <strong>20/20 peak</strong>.
+          </div>
+
+          <div class="svg-diagram-box">
+            <svg viewBox="0 0 980 205" role="img" aria-label="Three-track future research roadmap from today's verified baseline to journal-ready publication">
+              <defs>
+                <marker id="rm-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+                </marker>
+              </defs>
+
+              <!-- Today box -->
+              <rect x="14" y="34" width="218" height="138" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2.2" />
+              <rect x="14" y="34" width="218" height="30" rx="8" fill="#059669" />
+              <text x="123" y="54" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">TODAY: VERIFIED BASELINE</text>
+              <text x="123" y="84" font-size="10.5" font-weight="800" fill="#065f46" text-anchor="middle">#1 Mean Obj: 4400.26</text>
+              <text x="123" y="104" font-size="10.5" fill="#334155" text-anchor="middle">&bull; 3/7 outright wins</text>
+              <text x="123" y="122" font-size="10.5" fill="#334155" text-anchor="middle">&bull; Avg runtime: 2.57 sec</text>
+              <text x="123" y="140" font-size="10.5" fill="#334155" text-anchor="middle">&bull; 61/61 feasible (100%)</text>
+              <text x="123" y="158" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">ALNS/HMA edge N=30/40 single-seed</text>
+
+              <!-- Fork arrows -->
+              <path d="M 232 103 L 266 103 L 266 44 L 298 44" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#rm-arrow)" />
+              <line x1="232" y1="103" x2="298" y2="103" stroke="#1d4ed8" stroke-width="2" marker-end="url(#rm-arrow)" />
+              <path d="M 232 103 L 266 103 L 266 162 L 298 162" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#rm-arrow)" />
+
+              <!-- Track 1 -->
+              <rect x="302" y="16" width="664" height="52" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+              <text x="318" y="38" font-size="11.5" font-weight="800" fill="#1e3a8a">TRACK 1 &mdash; Multi-Seed Statistical Proof (10&ndash;30 Seeds + Wilcoxon p-values)</text>
+              <text x="318" y="56" font-size="10.5" fill="#334155">Eliminates single-seed luck on N=30/40 (xu25_bacap_30/40) to produce journal-grade significance tables.</text>
+
+              <!-- Track 2 -->
+              <rect x="302" y="77" width="664" height="52" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" />
+              <text x="318" y="99" font-size="11.5" font-weight="800" fill="#92400e">TRACK 2 &mdash; 3&ndash;5&times; Faster Incremental Delta-Evaluation (2.57s &rarr; &lt;0.6s)</text>
+              <text x="318" y="117" font-size="10.5" fill="#334155">Re-decodes only shifted vessels during ALNS/TGLS inside solvers.py :: decode_sequence_to_schedule() [L480].</text>
+
+              <!-- Track 3 -->
+              <rect x="302" y="138" width="664" height="52" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.8" />
+              <text x="318" y="160" font-size="11.5" font-weight="800" fill="#5b21b6">TRACK 3 &mdash; Live 20-Generation LLM ReEvo Evolution (eval.py :: evaluate_custom_bap_heuristic [L81])</text>
+              <text x="318" y="178" font-size="10.5" fill="#334155">Connects local Qwen/LLM server directly to our sandbox to evolve new scorers on train ports &amp; test on unseen ports!</text>
+            </svg>
+          </div>
+
+          <div class="trace-grid">
+            <div class="trace-card purple">
+              <div class="trace-head">
+                <h4 class="trace-title">Live LLM / ReEvo Custom Heuristic Evaluation Sandbox</h4>
+                <span class="trace-code-badge">problems/berth_allocation/eval.py :: evaluate_custom_bap_heuristic() [L81]</span>
+              </div>
+              <p class="trace-row"><span class="trace-label rt">Real-Time Use:</span>Lets researchers or an automated ReEvo LLM loop plug in new custom scoring formulas and get instant safety-verified fitness + VRPAgent simplicity scores.</p>
+              <p class="trace-row"><span class="trace-label does">What It Does:</span>Safely compiles custom Python <code>custom_bap_scorer</code> functions, runs them inside the exact 3-Stage QC Decoder, verifies 100% feasibility via <code>model.py [L249]</code>, and scores AST complexity.</p>
+              <p class="trace-row"><span class="trace-label why">Why Necessary:</span>Turns our Berth Allocation engine into a true live ReEvo/VRPAgent benchmark ready for automated 20-generation evolutionary discovery.</p>
+            </div>
+            <div class="trace-card slate">
+              <div class="trace-head">
+                <h4 class="trace-title">Sequence-to-Schedule Core Decoder</h4>
+                <span class="trace-code-badge">problems/berth_allocation/solvers.py :: decode_sequence_to_schedule() [L480]</span>
+              </div>
+              <p class="trace-row"><span class="trace-label rt">Real-Time Use:</span>The central workhorse called thousands of times during ALNS, TGLS, and live dynamic replanning to convert any ship priority list into a legal port timetable.</p>
+              <p class="trace-row"><span class="trace-label does">What It Does:</span>Places locked Status-0 ships first, inserts each remaining ship via <code>best_insertion_for_vessel() [L378]</code>, runs Stage-3 yard sliding, and verifies feasibility.</p>
+              <p class="trace-row"><span class="trace-label why">Why Necessary:</span>Optimizing this single function with incremental delta-evaluation will speed up EVERY metaheuristic in our repository by 3&ndash;5&times;.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 7: Live Production Terminal Ops & Enterprise Control -->
+      <section id="tab-terminal-ops" class="tab-panel" aria-label="Live Production Terminal Operations and Enterprise Control">
+        <!-- Enterprise RBAC Auth & HA Control Bar -->
+        <div class="panel-card ops-auth-card">
+          <div class="ops-auth-header">
+            <div>
+              <h2 class="panel-title">Enterprise Access Control (RBAC), HA Failover &amp; 13-Rule Production Engine</h2>
+              <p class="panel-subtitle">
+                Enforces Non-Crossing Quay Crane Rails (QC-01..QC-16), Draft + Tide + UKC (1.5m), 25m Mooring Bollards, Curved-Quay Knuckle Joint, Crane Outages, Stevedore Shifts, AIS/BAPLIE/TOS Feeds, and Append-Only Audit Logging.
               </p>
             </div>
-            <div class="proof-stamp">
-              <div class="proof-stamp-badge">PROOF STAMP #5</div>
-              <h4 class="proof-stamp-title">5/5 Tests &amp; Fingerprints</h4>
-              <p class="proof-stamp-copy">
-                Automated unit tests passed <strong>5/5 OK</strong> and SHA-256 digital fingerprints in <code>proof.txt</code> lock every source file.
+            <div id="ops-session-box" class="ops-session-bar hidden">
+              <span class="ops-role-pill" id="ops-role-badge">VIEWER</span>
+              <span class="mono" id="ops-user-label">port-observer</span>
+              <button type="button" class="secondary-btn" id="ops-logout-btn">Sign Out</button>
+            </div>
+          </div>
+
+          <div class="ops-auth-forms">
+            <!-- One-Time First-Run Admin Claim (only shown when unclaimed and TERMINAL_ADMIN_PASSCODE env unset) -->
+            <div id="ops-claim-admin-box" class="ops-auth-subbox highlight hidden">
+              <h3 class="ops-sub-heading">First-Run Setup: Claim Terminal Admin Password</h3>
+              <p class="ops-sub-copy">
+                No admin password is set yet. Choose a password (8+ chars) to initialize server-side scrypt credentials (or set <code>TERMINAL_ADMIN_PASSCODE</code> in environment secrets).
+              </p>
+              <form id="ops-claim-admin-form" class="ops-inline-form">
+                <label class="sr-only" for="ops-claim-password">New Admin Password</label>
+                <input
+                  id="ops-claim-password"
+                  type="password"
+                  minlength="8"
+                  required
+                  placeholder="Create Admin password (min 8 chars)"
+                />
+                <button type="submit" class="primary-btn">Claim Admin Access</button>
+              </form>
+            </div>
+
+            <!-- Role Sign-In Box -->
+            <div id="ops-login-box" class="ops-auth-subbox">
+              <h3 class="ops-sub-heading">Sign In (Bearer Token Held in Memory)</h3>
+              <form id="ops-login-form" class="ops-inline-form">
+                <label class="sr-only" for="ops-login-role">Role</label>
+                <select id="ops-login-role">
+                  <option value="admin">Terminal Admin (Full Control + HA)</option>
+                  <option value="planner">Berth Planner (Overrides + Feeds)</option>
+                  <option value="viewer">Port Viewer (Read-Only)</option>
+                </select>
+                <label class="sr-only" for="ops-login-user">Username</label>
+                <input id="ops-login-user" type="text" placeholder="Username (planner/viewer)" />
+                <label class="sr-only" for="ops-login-pass">Password</label>
+                <input id="ops-login-pass" type="password" placeholder="Password (Admin / Planner)" />
+                <button type="submit" class="primary-btn">Sign In</button>
+              </form>
+            </div>
+          </div>
+          <div id="ops-auth-feedback" class="ops-feedback-banner neutral hidden" role="status"></div>
+        </div>
+
+        <!-- Production KPI Strip -->
+        <div class="metrics-strip">
+          <div class="kpi-card highlight-primary">
+            <div class="kpi-label">13-Rule Production Safety Verifier</div>
+            <div class="kpi-value ops-text-ok" id="ops-kpi-rules">13 / 13 PASS</div>
+            <div class="kpi-sub" id="ops-kpi-rules-sub">Zero crane crossings, zero draft/tide/corner violations</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Operating Cost (incl. Union Overtime)</div>
+            <div class="kpi-value" id="ops-kpi-obj">0.00</div>
+            <div class="kpi-sub" id="ops-kpi-obj-sub">Wait, Handling, Yard Offset &amp; Shift Overtime</div>
+          </div>
+          <div class="kpi-card highlight">
+            <div class="kpi-label">HA Active Solver Node</div>
+            <div class="kpi-value" id="ops-kpi-ha-node">primary-node-a</div>
+            <div class="kpi-sub" id="ops-kpi-ha-sub">Standby ready · Circuit breaker CLOSED</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Live Terminal Workload</div>
+            <div class="kpi-value" id="ops-kpi-fleet">8 Vessels</div>
+            <div class="kpi-sub" id="ops-kpi-fleet-sub">16 Rail Cranes · Active Outages</div>
+          </div>
+        </div>
+
+        <!-- 13-Rule Live Status Strip -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Independent 13-Constraint Production Verification Matrix</h2>
+              <p class="panel-subtitle">
+                Every automated optimization, live feed update, and human drag-and-drop override is gated against all 13 physical, tidal, crane-rail, and labor rules before commit.
               </p>
             </div>
+            <div class="controls-bar">
+              <button type="button" class="primary-btn" id="ops-reoptimize-btn" data-requires-role="planner">
+                Re-Optimize 13-Rule Schedule
+              </button>
+            </div>
+          </div>
+          <div id="ops-rules-grid" class="ops-rules-grid"></div>
+        </div>
+
+        <!-- Interactive 2D Production Berth + Draft + Bollards + Curved Quay + Override Controls -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Interactive 2D Berth-Time Plan (Draft Zones, 25m Bollards, Curved Quay &amp; Tide)</h2>
+              <p class="panel-subtitle">
+                Drag any unlocked ship on the diagram or use the precision override bar below. Moving a deep-draft ULCV into Shallow Zone A (12.0m) or across the 600m knuckle corner triggers an instant 13-rule safety block.
+              </p>
+            </div>
+          </div>
+
+          <div class="ops-override-toolbar">
+            <div class="ops-field">
+              <label for="ops-override-vessel">Vessel</label>
+              <select id="ops-override-vessel"></select>
+            </div>
+            <div class="ops-field">
+              <label for="ops-override-berth">Berth Pos (m, snaps to 25m bollard)</label>
+              <input id="ops-override-berth" type="number" min="0" max="1200" step="25" value="800" />
+            </div>
+            <div class="ops-field">
+              <label for="ops-override-start">Start Hour (T+h)</label>
+              <input id="ops-override-start" type="number" min="0" max="46" step="1" value="1" />
+            </div>
+            <div class="ops-override-actions">
+              <button type="button" class="secondary-btn" id="ops-override-check-btn" data-requires-role="planner">
+                Live Dry-Run Check
+              </button>
+              <button type="button" class="primary-btn" id="ops-override-commit-btn" data-requires-role="planner">
+                Commit Override
+              </button>
+            </div>
+          </div>
+          <div id="ops-override-feedback" class="ops-feedback-banner neutral hidden" role="status"></div>
+
+          <div id="ops-berth-svg-container" class="ops-svg-wrap"></div>
+        </div>
+
+        <!-- Non-Crossing Crane Rail Geometry Matrix -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Non-Crossing Quay Crane Rail Geometry (QC-01 &ndash; QC-16 &times; Hour)</h2>
+              <p class="panel-subtitle">
+                Proves monotonic spatial ordering along the shared rail track: cranes assigned to southern berths (QC-01) never cross cranes working northern deep-sea berths (QC-16), and offline maintenance cranes (<strong>M</strong>) are strictly bypassed.
+              </p>
+            </div>
+          </div>
+          <div id="ops-crane-rail-container" class="table-responsive"></div>
+        </div>
+
+        <!-- Live Fleet & Bollard Assignment Table -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Live Fleet Berth, Bollard, UKC &amp; Crane Rail Assignments</h2>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Vessel ID</th>
+                  <th>Vessel Name</th>
+                  <th>LOA / Draft</th>
+                  <th>Bollard Span</th>
+                  <th>Berth Window</th>
+                  <th>Crane Rail Band</th>
+                  <th>Min UKC Margin</th>
+                  <th>Feed Source</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="ops-fleet-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Live Port Data Feeds (AIS / EDIFACT BAPLIE / TOS Import & Export) -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Live Port Data Feeds &amp; TOS Connectors (AIS, UN/EDIFACT BAPLIE, Navis N4, OPUS, Tideworks)</h2>
+              <p class="panel-subtitle">
+                Ingest live vessel GPS/ETA telemetry or UN/EDIFACT BAPLIE stowage manifests (<code>TDT/LOC/EQD/DTM</code>) to dynamically compute crane moves and re-optimize the quay, or export the verified schedule directly into commercial TOS schemas.
+              </p>
+            </div>
+          </div>
+
+          <div class="ops-two-col">
+            <div class="ops-subcard">
+              <div class="ops-inline-bar">
+                <label for="ops-feed-type"><strong>Inbound Feed Format:</strong></label>
+                <select id="ops-feed-type">
+                  <option value="baplie">UN/EDIFACT BAPLIE Stowage Manifest</option>
+                  <option value="ais">AIS Vessel GPS / SOG / ETA Telemetry (JSON)</option>
+                  <option value="navis_n4">Navis N4 Berth Window Import (JSON)</option>
+                </select>
+                <button type="button" class="primary-btn" id="ops-ingest-feed-btn" data-requires-role="planner">
+                  Ingest &amp; Re-Optimize Live
+                </button>
+              </div>
+              <label class="sr-only" for="ops-feed-payload">Feed Payload</label>
+              <textarea id="ops-feed-payload" class="ops-code-area" rows="11" spellcheck="false"></textarea>
+            </div>
+
+            <div class="ops-subcard">
+              <div class="ops-inline-bar">
+                <label for="ops-export-tos-format"><strong>Outbound TOS Export:</strong></label>
+                <select id="ops-export-tos-format">
+                  <option value="navis_n4">Navis N4 Berth Window Plan</option>
+                  <option value="opus">CyberLogitec OPUS Terminal</option>
+                  <option value="tideworks">Tideworks Mainsail</option>
+                </select>
+                <button type="button" class="secondary-btn" id="ops-export-tos-btn">
+                  Export Verified Plan
+                </button>
+              </div>
+              <pre id="ops-tos-export-output" class="ops-export-pre">Click "Export Verified Plan" to generate a live Navis N4, OPUS, or Tideworks payload from the current 13/13 verified schedule.</pre>
+            </div>
+          </div>
+          <div id="ops-feed-feedback" class="ops-feedback-banner neutral hidden" role="status"></div>
+        </div>
+
+        <!-- Stevedore Shifts, Crane Maintenance & Enterprise Admin Controls -->
+        <div class="ops-two-col">
+          <div class="panel-card">
+            <h2 class="panel-title">Stevedore Labor Shifts &amp; Union Gang Rules</h2>
+            <p class="panel-subtitle">
+              Shift handover breaks reduce productivity to 75% during changeover hours; night &amp; swing crane-hours incur union overtime multipliers.
+            </p>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Shift</th>
+                    <th>Hours</th>
+                    <th>Max Gangs</th>
+                    <th>Productivity</th>
+                    <th>Overtime Rate</th>
+                  </tr>
+                </thead>
+                <tbody id="ops-shifts-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card" id="ops-admin-controls">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Crane Maintenance Outages, HA Failover &amp; Planner Provisioning (Admin)</h2>
+                <p class="panel-subtitle">Terminal Admin controls for live crane outages, active/standby failover drills, and Berth Planner RBAC accounts.</p>
+              </div>
+            </div>
+
+            <div id="ops-maint-list" class="ops-maint-list"></div>
+
+            <form id="ops-maint-form" class="ops-inline-form ops-mt">
+              <label class="sr-only" for="ops-maint-crane">Crane ID</label>
+              <input id="ops-maint-crane" type="number" min="1" max="16" value="10" placeholder="QC #" style="width:74px" />
+              <label class="sr-only" for="ops-maint-start">Start Hour</label>
+              <input id="ops-maint-start" type="number" min="0" max="46" value="12" placeholder="Start h" style="width:80px" />
+              <label class="sr-only" for="ops-maint-end">End Hour</label>
+              <input id="ops-maint-end" type="number" min="1" max="48" value="18" placeholder="End h" style="width:80px" />
+              <label class="sr-only" for="ops-maint-reason">Reason</label>
+              <input id="ops-maint-reason" type="text" value="Boom Brake Inspection" placeholder="Outage reason" />
+              <button type="submit" class="secondary-btn" data-requires-role="admin">Add Outage</button>
+            </form>
+
+            <div class="ops-inline-bar ops-mt">
+              <button type="button" class="primary-btn" id="ops-failover-drill-btn" data-requires-role="admin">
+                Run HA Failover Drill
+              </button>
+              <button type="button" class="secondary-btn" id="ops-reset-terminal-btn" data-requires-role="admin">
+                Reset Baseline Terminal
+              </button>
+            </div>
+
+            <form id="ops-create-planner-form" class="ops-inline-form ops-mt">
+              <label class="sr-only" for="ops-new-planner-user">New Planner Username</label>
+              <input id="ops-new-planner-user" type="text" minlength="3" placeholder="New planner username" />
+              <label class="sr-only" for="ops-new-planner-pass">New Planner Password</label>
+              <input id="ops-new-planner-pass" type="password" minlength="8" placeholder="Password (8+ chars)" />
+              <button type="submit" class="secondary-btn" data-requires-role="admin">Create Planner</button>
+            </form>
+
+            <div id="ops-config-feedback" class="ops-feedback-banner neutral hidden" role="status"></div>
+          </div>
+        </div>
+
+        <!-- Immutable Append-Only Audit Log -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Immutable Terminal Audit Trail (<code>data/terminal_audit.jsonl</code>)</h2>
+              <p class="panel-subtitle">Records every authentication event, manual override attempt (committed or blocked), live feed ingestion, maintenance change, and HA failover.</p>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>UTC Timestamp</th>
+                  <th>Actor</th>
+                  <th>Role</th>
+                  <th>Action</th>
+                  <th>Details</th>
+                  <th>Safety Gate</th>
+                </tr>
+              </thead>
+              <tbody id="ops-audit-tbody"></tbody>
+            </table>
           </div>
         </div>
       </section>
     </main>
 
     <script src="/static/app.js"></script>
+    <script src="/static/terminal_ops.js"></script>
   </body>
 </html>

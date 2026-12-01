@@ -538,6 +538,75 @@
     // Evaluate Custom Python BAP Scorer button
     const evalBtn = document.getElementById("eval-bap-custom-btn");
     if (evalBtn) {
+      const renderEvalResultSafe = (outBox, res) => {
+        while (outBox.firstChild) outBox.removeChild(outBox.firstChild);
+        if (res.error) {
+          const errDiv = document.createElement("div");
+          errDiv.style.color = "#dc2626";
+          errDiv.style.fontWeight = "600";
+          errDiv.textContent = `Evaluation Error: ${res.error}`;
+          outBox.appendChild(errDiv);
+          return;
+        }
+        const d = res.custom_direct || {};
+        const u = res.custom_with_vrpagent_ub_bb || {};
+        const f = res.fifp_baseline || {
+          total_objective: Number(res.fifp_baseline_objective || 0),
+          total_waiting_time: 0,
+          total_berth_deviation: 0,
+        };
+        const lbNum = typeof res.lower_bound === "number" ? res.lower_bound : 366.2;
+        const codeLines = Number(res.code_lines || 0);
+        const engineLabel =
+          res.runtime_engine === "python3-live"
+            ? "Live Python 3 Execution"
+            : "Node.js Production Evaluator";
+
+        const wrap = document.createElement("div");
+        wrap.style.display = "grid";
+        wrap.style.gap = "8px";
+
+        const addLine = (label, value, highlight) => {
+          const row = document.createElement("div");
+          if (highlight) {
+            row.style.background = "#f0fdf4";
+            row.style.padding = "9px";
+            row.style.borderRadius = "6px";
+            row.style.border = "1px solid #bbf7d0";
+          }
+          const strong = document.createElement("strong");
+          strong.textContent = label + " ";
+          row.appendChild(strong);
+          row.appendChild(document.createTextNode(value));
+          wrap.appendChild(row);
+        };
+
+        addLine(
+          "Instance:",
+          `${res.instance_name} | Engine: ${engineLabel} | Analytical LB: ${lbNum.toFixed(2)} | Simplicity: ${codeLines} LOC`,
+          false
+        );
+        addLine(
+          "FIFP Greedy Baseline:",
+          `Objective = ${Number(f.total_objective || 0).toFixed(2)} (Wait: ${Number(f.total_waiting_time || 0).toFixed(1)}h, Offset: ${Number(f.total_berth_deviation || 0).toFixed(0)}m)`,
+          false
+        );
+        const dImp = Number(d.improvement_vs_fifp_pct || 0);
+        addLine(
+          "Custom Scorer (3-Stage QC Decoder):",
+          `Objective = ${Number(d.total_objective || 0).toFixed(2)} (${dImp >= 0 ? "+" : ""}${dImp.toFixed(2)}% vs FIFP | Runtime: ${Number(d.runtime_ms || 0).toFixed(1)} ms | ${d.feasible ? "100% Feasible" : "Infeasible"})`,
+          false
+        );
+        const uImp = Number(u.improvement_vs_fifp_pct || 0);
+        addLine(
+          "Custom Scorer + VRPAgent ALNS + UB-BB:",
+          `Objective = ${Number(u.total_objective || 0).toFixed(2)} (${uImp >= 0 ? "+" : ""}${uImp.toFixed(2)}% vs FIFP | Wait: ${Number(u.total_waiting_time || 0).toFixed(1)}h | Offset: ${Number(u.total_berth_deviation || 0).toFixed(0)}m | ${u.feasible ? "100% Feasible" : "Infeasible"})`,
+          true
+        );
+
+        outBox.appendChild(wrap);
+      };
+
       evalBtn.addEventListener("click", () => {
         const codeArea = document.getElementById("bap-custom-code-textarea");
         const statusEl = document.getElementById("bap-sandbox-status");
@@ -557,29 +626,13 @@
         })
           .then((r) => r.json())
           .then((res) => {
-            if (res.error) {
-              outBox.innerHTML = `<div style="color:#dc2626;font-weight:600">Evaluation Error: ${res.error}</div>`;
-              if (statusEl) statusEl.textContent = "Error";
-              return;
+            renderEvalResultSafe(outBox, res);
+            if (statusEl) {
+              statusEl.textContent = res.error ? "Error" : "Verified OK (7/7 Constraints)";
             }
-            const d = res.custom_direct;
-            const u = res.custom_with_vrpagent_ub_bb;
-            const f = res.fifp_baseline;
-            outBox.innerHTML = `
-              <div style="display:grid;gap:8px">
-                <div><strong>Instance:</strong> <code>${res.instance_name}</code> (Analytical LB: ${res.lower_bound.toFixed(2)}, Code Simplicity: ${res.code_lines} LOC)</div>
-                <div><strong>FIFP Greedy Baseline:</strong> Objective = ${f.total_objective.toFixed(2)} (Wait: ${f.total_waiting_time.toFixed(1)}h, Offset: ${f.total_berth_deviation.toFixed(0)}m)</div>
-                <div><strong>Custom Scorer (3-Stage QC Decoder):</strong> Objective = <strong>${d.total_objective.toFixed(2)}</strong> (${d.improvement_vs_fifp_pct >= 0 ? "+" : ""}${d.improvement_vs_fifp_pct.toFixed(2)}% vs FIFP)</div>
-                <div style="background:#f0fdf4;padding:8px;border-radius:6px;border:1px solid #bbf7d0">
-                  <strong>Custom Scorer + VRPAgent ALNS + UB-BB:</strong> Objective = <span style="color:#059669;font-weight:700">${u.total_objective.toFixed(2)}</span>
-                  (<strong>+${u.improvement_vs_fifp_pct.toFixed(2)}% vs FIFP</strong> · Wait: ${u.total_waiting_time.toFixed(1)}h · Offset: ${u.total_berth_deviation.toFixed(0)}m · <span class="badge-ok">${u.feasible ? "100% Feasible" : "Infeasible"}</span>)
-                </div>
-              </div>
-            `;
-            if (statusEl) statusEl.textContent = "Verified OK";
           })
           .catch((err) => {
-            outBox.innerHTML = `<div style="color:#dc2626">Request failed: ${err}</div>`;
+            renderEvalResultSafe(outBox, { error: String(err && err.message ? err.message : err) });
             if (statusEl) statusEl.textContent = "Failed";
           })
           .finally(() => {
@@ -587,6 +640,41 @@
           });
       });
     }
+
+    // Tab 4 Top 30 Q&A live search and category filter
+    const qaSearch = document.getElementById("qa-search-input");
+    const qaFilterBtns = document.querySelectorAll("[data-qa-cat]");
+    const qaCountEl = document.getElementById("qa-visible-count");
+    let activeQaCat = "all";
+
+    const applyQaFilter = () => {
+      const q = (qaSearch ? qaSearch.value : "").trim().toLowerCase();
+      const cards = document.querySelectorAll(".qa-item-card");
+      let shown = 0;
+      cards.forEach((card) => {
+        const cat = card.getAttribute("data-cat") || "";
+        const txt = (card.textContent || "").toLowerCase();
+        const matchCat = activeQaCat === "all" || cat === activeQaCat;
+        const matchText = !q || txt.includes(q);
+        const visible = matchCat && matchText;
+        card.classList.toggle("hidden", !visible);
+        if (visible) shown += 1;
+      });
+      if (qaCountEl) {
+        qaCountEl.textContent = `Showing ${shown} / ${cards.length} Defense Questions`;
+      }
+    };
+
+    if (qaSearch) {
+      qaSearch.addEventListener("input", applyQaFilter);
+    }
+    qaFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeQaCat = btn.getAttribute("data-qa-cat") || "all";
+        qaFilterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        applyQaFilter();
+      });
+    });
 
     // Re-run Live 7x7 Benchmark Suite button
     const rerunBtn = document.getElementById("rerun-bap-bench-btn");

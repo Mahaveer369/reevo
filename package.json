@@ -4,6 +4,7 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node --check server.js"
+    "build": "node --check server.js && node --check lib/terminal_ops_engine.js && node --check lib/port_feeds.js && node --check lib/enterprise_security.js && node --check static/app.js && node --check static/terminal_ops.js",
+    "lint": "node --check server.js && node --check lib/terminal_ops_engine.js && node --check lib/port_feeds.js && node --check lib/enterprise_security.js && node --check static/app.js && node --check static/terminal_ops.js"
   }
 }
