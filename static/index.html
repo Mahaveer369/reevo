@@ -59,6 +59,9 @@
         <button type="button" class="tab-btn" data-tab="terminal-ops" aria-selected="false">
           7. Live Terminal Ops &amp; Enterprise Control
         </button>
+        <button type="button" class="tab-btn" data-tab="bap-milp" aria-selected="false">
+          8. Exact MILP Solver (Lee 2010 Eq. 1&ndash;9)
+        </button>
       </nav>
     </header>
 
@@ -2046,9 +2049,195 @@
           </div>
         </div>
       </section>
+
+      <!-- TAB 8: Exact MILP Formulation Solver (Lee et al. 2010 Sec. 3.3 Eq. 1-9 on chen26_table10) -->
+      <section id="tab-bap-milp" class="tab-panel" aria-label="Exact MILP Solver for Lee et al. 2010 C-BAP Equations 1 to 9">
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">
+                Exact Continuous Dynamic BAP MILP Solver &mdash; Lee, Chen &amp; Cao (2010) Sec. 3.3 Eq. (1)&ndash;(9) on <code>chen26_table10</code>
+              </h2>
+              <p class="panel-subtitle">
+                Solves the exact Mixed-Integer Linear Program (min &sum; <i>w<sub>i</sub></i>(<i>c<sub>i</sub></i> &minus; <i>a<sub>i</sub></i>) subject to Constraints (2)&ndash;(9), <i>S</i> = 1200 m) to <strong>provable 0.00% global optimality</strong> and audits every single ordered pair (<i>i</i>, <i>j</i>) live.
+              </p>
+            </div>
+            <span id="milp-run-status" class="status-badge neutral">Ready</span>
+          </div>
+
+          <div class="milp-controls-bar">
+            <div class="milp-preset-group" role="group" aria-label="Quick MILP presets">
+              <button type="button" id="milp-preset-n3-btn" class="secondary-btn">
+                Preset: N = 3 (6 Pairs &middot; Handwritten Check, Z* = 25.0)
+              </button>
+              <button type="button" id="milp-preset-n10-btn" class="secondary-btn">
+                Preset: N = 10 (90 Pairs &middot; Full chen26_table10, Z* = 130.90)
+              </button>
+            </div>
+
+            <div class="milp-form-row">
+              <label class="milp-field">
+                <span>Vessels (<i>N</i>)</span>
+                <select id="milp-n-select">
+                  <option value="2">N = 2 (2 pairs)</option>
+                  <option value="3">N = 3 (6 pairs)</option>
+                  <option value="4">N = 4 (12 pairs)</option>
+                  <option value="5">N = 5 (20 pairs)</option>
+                  <option value="6">N = 6 (30 pairs)</option>
+                  <option value="7">N = 7 (42 pairs)</option>
+                  <option value="8">N = 8 (56 pairs)</option>
+                  <option value="9">N = 9 (72 pairs)</option>
+                  <option value="10" selected>N = 10 (90 pairs &mdash; Full Table 10)</option>
+                </select>
+              </label>
+
+              <label class="milp-field">
+                <span>Horizon <i>T</i> (h)</span>
+                <input id="milp-t-input" type="number" min="14" max="200" step="1" value="48" />
+              </label>
+
+              <label class="milp-checkbox-field">
+                <input id="milp-lock-checkbox" type="checkbox" />
+                <span>Lock Status-0 Existing Ships (V0, V1)</span>
+              </label>
+
+              <button type="button" id="milp-solve-btn" class="primary-btn">
+                Solve Exact MILP Live (0.00% Gap)
+              </button>
+              <a id="milp-download-lp-btn" class="secondary-btn milp-download-link" href="/api/bap/exact-milp/lp?n=10&amp;T=48&amp;lock=0" download="cbap_chen26_n10.lp">
+                Download Gurobi <code>.lp</code>
+              </a>
+            </div>
+          </div>
+
+          <div id="milp-engine-banner" class="milp-engine-banner">
+            Loading exact MILP solver...
+          </div>
+
+          <div class="milp-gurobi-note">
+            <strong>Run Identical Formulation Locally in Gurobi (<code>gurobipy</code> free pip license covers up to 2,000 vars &mdash; N=10 uses only 210 vars):</strong>
+            <code id="milp-gurobi-cmd">pip install gurobipy &amp;&amp; python3 problems/berth_allocation/gurobi_cbap_milp.py --n 10 --T 48 --write-lp --plot</code>
+          </div>
+        </div>
+
+        <!-- 4 Exact MILP KPI Cards -->
+        <div class="metrics-strip">
+          <div class="metric-card highlight">
+            <div class="metric-label">Exact Global Optimum (Eq. 1: Z*)</div>
+            <div class="metric-value" id="milp-kpi-obj">&mdash;</div>
+            <div class="metric-sub" id="milp-kpi-obj-sub">Weighted turnaround &sum; w_i(c_i &minus; a_i)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Proven Optimality Gap</div>
+            <div class="metric-value" id="milp-kpi-gap">&mdash;</div>
+            <div class="metric-sub" id="milp-kpi-gap-sub">Exact Branch-and-Bound proof</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">MILP Model Size</div>
+            <div class="metric-value" id="milp-kpi-size">&mdash;</div>
+            <div class="metric-sub" id="milp-kpi-size-sub">Continuous + binary variables</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Independent Eq. (2)&ndash;(9) Audit</div>
+            <div class="metric-value" id="milp-kpi-audit">&mdash;</div>
+            <div class="metric-sub" id="milp-kpi-audit-sub">Zero overlaps, all bounds verified</div>
+          </div>
+        </div>
+
+        <!-- Fig. 1 Style Time-Space Solution Diagram -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">1. Exact Time-Space Solution Diagram (Lee et al. 2010 Fig. 1)</h2>
+              <p class="panel-subtitle">
+                Each rectangle spans <code>[u_i, c_i = u_i + p_i]</code> horizontally (Time) and <code>[v_i, v_i + s_i]</code> vertically (Berth Position, <i>S</i> = 1200 m). Red dashed arrows show optimal waiting delay from arrival <i>a<sub>i</sub></i> to mooring time <i>u<sub>i</sub></i>.
+              </p>
+            </div>
+          </div>
+          <div class="milp-svg-frame">
+            <svg id="milp-timespace-svg" viewBox="0 0 940 430" width="100%" role="img" aria-label="Exact C-BAP Time-Space Solution Diagram"></svg>
+          </div>
+        </div>
+
+        <!-- Optimal Decision Variables Table -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">2. Optimal Continuous Decision Variables (<i>u<sub>i</sub></i>, <i>c<sub>i</sub></i>, <i>v<sub>i</sub></i>) &amp; Eq. (1), (7), (8) Verification</h2>
+              <p class="panel-subtitle">
+                Exact 1-based vessel indices matching Lee et al. (2010) Section 3.2 alongside <code>chen26_table10</code> vessel IDs from <code>problems/berth_allocation/instances.py</code>.
+              </p>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Index <i>i</i></th>
+                  <th>Vessel (<code>instances.py</code>)</th>
+                  <th class="num">Length <i>s<sub>i</sub></i></th>
+                  <th class="num">Arrival <i>a<sub>i</sub></i></th>
+                  <th class="num">Handle <i>p<sub>i</sub></i></th>
+                  <th class="num">Weight <i>w<sub>i</sub></i></th>
+                  <th class="num">Mooring <i>u<sub>i</sub></i>*</th>
+                  <th class="num">Depart <i>c<sub>i</sub></i>*</th>
+                  <th class="num">Berth <i>v<sub>i</sub></i>*</th>
+                  <th class="num"><i>v<sub>i</sub></i>* + <i>s<sub>i</sub></i></th>
+                  <th class="num">Wait (<i>u<sub>i</sub></i>&minus;<i>a<sub>i</sub></i>)</th>
+                  <th class="num"><i>w<sub>i</sub></i>(<i>c<sub>i</sub></i>&minus;<i>a<sub>i</sub></i>)</th>
+                </tr>
+              </thead>
+              <tbody id="milp-vessels-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Pairwise Ordered-Pair Audit Table (Eq. 2-6 & 9) -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">3. All Ordered Pairs (<i>i</i>, <i>j</i>) Constraint Verification &mdash; Eq. (2), (3), (4), (5), (6), (9)</h2>
+              <p class="panel-subtitle" id="milp-pairs-summary">
+                Showing all <i>N</i>&sup2; &minus; <i>N</i> ordered pairs with exact binary values (&sigma;<sub><i>ij</i></sub>, &delta;<sub><i>ij</i></sub>) and left-hand-side inequality margins.
+              </p>
+            </div>
+            <div class="qa-filter-pills" role="group" aria-label="Filter ordered pairs">
+              <button type="button" class="qa-pill active" data-milp-pair-filter="all">All Ordered Pairs</button>
+              <button type="button" class="qa-pill" data-milp-pair-filter="active">Active Separations Only (&sigma;=1 or &delta;=1)</button>
+            </div>
+          </div>
+          <div class="table-responsive milp-pairs-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Pair (<i>i</i>, <i>j</i>)</th>
+                  <th class="num">&sigma;<sub><i>ij</i></sub></th>
+                  <th class="num">&delta;<sub><i>ij</i></sub></th>
+                  <th class="num">Eq. (2) Time Sep (&ge;0)</th>
+                  <th class="num">Eq. (3) Space Sep (&ge;0)</th>
+                  <th class="num">Eq. (4) Non-Overlap (&ge;1)</th>
+                  <th class="num">Eq. (5) &sigma; Excl (&le;1)</th>
+                  <th class="num">Eq. (6) &delta; Excl (&le;1)</th>
+                  <th>Audit</th>
+                </tr>
+              </thead>
+              <tbody id="milp-pairs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Exact Gurobi/CPLEX .lp Formulation Preview -->
+        <div class="panel-card">
+          <details class="milp-lp-details">
+            <summary>Inspect Exact Gurobi / CPLEX <code>.lp</code> Linear Program Formulation (Equations 1&ndash;9)</summary>
+            <pre id="milp-lp-preview" class="milp-lp-pre"></pre>
+          </details>
+        </div>
+      </section>
     </main>
 
     <script src="/static/app.js"></script>
     <script src="/static/terminal_ops.js"></script>
+    <script src="/static/milp_workbench.js"></script>
   </body>
 </html>

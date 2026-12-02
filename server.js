@@ -29,6 +29,7 @@ const {
   SAMPLE_FEEDS,
 } = require("./lib/port_feeds");
 const { EnterpriseOpsSecurity } = require("./lib/enterprise_security");
+const { solveExactLee2010CBAP } = require("./lib/exact_cbap_milp");
 
 const ROOT_DIR = __dirname;
 const STATIC_DIR = path.join(ROOT_DIR, "static");
@@ -356,6 +357,42 @@ function createServer() {
           return;
         }
         sendJson(res, rh);
+        return;
+      }
+
+      if (pathname === "/api/bap/exact-milp" || pathname === "/api/bap/exact-milp/lp") {
+        const rawN = parsedUrl.searchParams.get("n");
+        const rawT = parsedUrl.searchParams.get("T");
+        const rawLock = parsedUrl.searchParams.get("lock");
+        const nVessels = rawN === null ? 10 : Number(rawN);
+        const lockExisting = rawLock === "1" || rawLock === "true";
+
+        if (!Number.isInteger(nVessels) || nVessels < 2 || nVessels > 10) {
+          sendJson(res, { error: "Parameter 'n' must be an integer between 2 and 10." }, 400);
+          return;
+        }
+        const defaultT = nVessels <= 3 ? 24 : 48;
+        const horizonT = rawT === null ? defaultT : Number(rawT);
+        if (!Number.isFinite(horizonT) || horizonT < 14 || horizonT > 200) {
+          sendJson(res, { error: "Parameter 'T' must be between 14 and 200 hours." }, 400);
+          return;
+        }
+
+        try {
+          const result = solveExactLee2010CBAP({ nVessels, horizonT, lockExisting });
+          if (pathname === "/api/bap/exact-milp/lp") {
+            res.writeHead(200, {
+              "Content-Type": "text/plain; charset=utf-8",
+              "Content-Disposition": `attachment; filename="cbap_chen26_n${nVessels}.lp"`,
+              "Cache-Control": "no-store",
+            });
+            res.end(result.lp_text);
+            return;
+          }
+          sendJson(res, result);
+        } catch (err) {
+          sendJson(res, { error: String(err.message || err) }, 400);
+        }
         return;
       }
 
