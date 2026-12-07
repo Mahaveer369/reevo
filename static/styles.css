@@ -1659,5 +1659,875 @@ button:disabled {
   line-height: 1.45;
 }
 
+/* ============================================================================
+   TAB 9: BAP Codebase Mindmap, Call-Graph Inspector & Proof-of-Work Glossary
+   ============================================================================ */
 
+#tab-bap-mindmap .metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+#tab-bap-mindmap .metric-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+#tab-bap-mindmap .metric-card.highlight {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+#tab-bap-mindmap .metric-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 5px;
+}
+
+#tab-bap-mindmap .metric-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+#tab-bap-mindmap .metric-sub {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.mm-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.mm-filter-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.mm-search-wrap {
+  flex: 1 1 280px;
+  max-width: 440px;
+}
+
+.mm-search-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #0f172a;
+  background: #ffffff;
+}
+
+.mm-search-input:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+}
+
+.mm-file-quickbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.mm-chip-btn {
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  background: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.mm-chip-btn:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.mm-chip-btn.expanded {
+  background: #f0fdf4;
+  border-color: #86efac;
+  color: #065f46;
+}
+
+.mm-chip-btn.active {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+.mm-legend-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: #475569;
+  margin-bottom: 12px;
+}
+
+.mm-split-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.72fr) minmax(330px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.mm-canvas-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 820px;
+  padding: 8px;
+}
+
+.mm-canvas-box svg {
+  display: block;
+  min-width: 720px;
+}
+
+.mm-svg-node {
+  cursor: pointer;
+}
+
+.mm-svg-node:focus {
+  outline: none;
+}
+
+.mm-svg-node:focus rect {
+  stroke: #2563eb;
+  stroke-width: 2.6;
+}
+
+.mm-inspector-box {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 16px 18px;
+  position: sticky;
+  top: 12px;
+  max-height: 820px;
+  overflow-y: auto;
+}
+
+.mm-meta-line {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.mm-inspector-title {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+  word-break: break-word;
+}
+
+.mm-inspector-title.mono {
+  font-family: var(--font-mono);
+  font-size: 16px;
+}
+
+.mm-inspector-role {
+  margin: 0 0 8px 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.mm-inspector-copy {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #334155;
+}
+
+.mm-detail-section {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.mm-detail-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+.mm-detail-value {
+  font-size: 12.5px;
+  color: #1e293b;
+  line-height: 1.5;
+}
+
+.mm-source-callout {
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.mm-source-callout.reevo {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+
+.mm-source-callout.paper {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1e3a8a;
+}
+
+.mm-source-callout.exact_audit {
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+  color: #5b21b6;
+}
+
+.mm-formula-pre {
+  margin: 0;
+  padding: 10px 12px;
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.mm-method-list,
+.mm-conn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mm-method-row-btn,
+.mm-conn-btn {
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.mm-method-row-btn:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+.mm-conn-btn.outgoing {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+
+.mm-conn-btn.outgoing:hover {
+  background: #d1fae5;
+}
+
+.mm-conn-btn.incoming {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1e3a8a;
+}
+
+.mm-conn-btn.incoming:hover {
+  background: #dbeafe;
+}
+
+.mm-empty-note {
+  font-size: 12.5px;
+  color: #64748b;
+  font-style: italic;
+}
+
+.mm-terms-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.mm-terms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.mm-term-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mm-term-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.mm-term-meaning {
+  margin: 0;
+  font-size: 13px;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.mm-term-defense {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+.mm-term-defense-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #065f46;
+  margin-bottom: 4px;
+}
+
+.mm-term-defense-quote {
+  margin: 0;
+  font-size: 12.8px;
+  color: #0f172a;
+  line-height: 1.5;
+}
+
+.mm-term-footer {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.mm-locate-btn {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 6px 10px;
+}
+
+.mm-empty-state {
+  grid-column: 1 / -1;
+  padding: 24px;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #64748b;
+  background: #f8fafc;
+}
+
+@media (max-width: 1120px) {
+  .mm-split-layout {
+    grid-template-columns: 1fr;
+  }
+  .mm-inspector-box {
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 900px) {
+  #tab-bap-mindmap .metrics-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mm-terms-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================================
+   TAB 10: Feasibility Legitimacy & Live Mathematical Solution Verification
+   ============================================================================ */
+
+#tab-bap-feasibility .metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+#tab-bap-feasibility .metric-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+#tab-bap-feasibility .metric-card.highlight {
+  background: #ecfdf5;
+  border-color: #86efac;
+}
+
+#tab-bap-feasibility .metric-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 5px;
+}
+
+#tab-bap-feasibility .metric-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 19px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+#tab-bap-feasibility .metric-sub {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.fl-cell-sub {
+  font-size: 11.5px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.fl-cell-scope {
+  font-size: 12px;
+  color: #334155;
+  white-space: nowrap;
+}
+
+#fl-scorecard-table th,
+#fl-scorecard-table td {
+  padding: 9px 8px;
+  font-size: 12.5px;
+}
+
+.fl-row-best {
+  background: #f0fdf4;
+}
+
+.fl-row-milp {
+  background: #eff6ff;
+}
+
+.fl-row-selected {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+}
+
+.fl-row-tight {
+  background: #fffbeb;
+}
+
+.fl-row-locked {
+  background: #fefce8;
+}
+
+.fl-total-row {
+  background: #f8fafc;
+  font-weight: 700;
+  border-top: 2px solid #94a3b8;
+}
+
+.fl-pass-text {
+  color: #047857;
+  font-weight: 700;
+}
+
+.fl-fail-text {
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.fl-wait-highlight {
+  color: #b45309;
+  font-weight: 700;
+}
+
+.fl-status-pass {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+  white-space: nowrap;
+}
+
+.fl-status-fail {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  white-space: nowrap;
+}
+
+.fl-inspect-btn {
+  padding: 5px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.fl-alignment-box {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+.fl-note-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.fl-note-copy {
+  margin: 0;
+  font-size: 12.8px;
+  line-height: 1.55;
+  color: #334155;
+}
+
+.fl-proof-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.fl-proof-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fl-proof-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.fl-proof-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.fl-proof-desc {
+  margin: 0;
+  font-size: 12.6px;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.fl-proof-math {
+  margin: 0;
+  padding: 10px 12px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.6px;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.fl-empty-td {
+  text-align: center;
+  color: #64748b;
+  padding: 18px;
+  font-style: italic;
+}
+
+@media (max-width: 1040px) {
+  .fl-proof-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  #tab-bap-feasibility .metrics-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ============================================================================
+   TAB 11 & TAB 12: Lower Bound Formula & ReEvo-VRPAgent Contribution
+   ============================================================================ */
+
+#tab-bap-lb-formula .metrics-strip,
+#tab-bap-reevo-contrib .metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+#tab-bap-lb-formula .metric-card,
+#tab-bap-reevo-contrib .metric-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+#tab-bap-lb-formula .metric-card.highlight,
+#tab-bap-reevo-contrib .metric-card.highlight {
+  background: #ecfdf5;
+  border-color: #86efac;
+}
+
+#tab-bap-lb-formula .metric-label,
+#tab-bap-reevo-contrib .metric-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 5px;
+}
+
+#tab-bap-lb-formula .metric-value,
+#tab-bap-reevo-contrib .metric-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 19px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+#tab-bap-lb-formula .metric-sub,
+#tab-bap-reevo-contrib .metric-sub {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.lb-regime-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.lb-formula-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lb-formula-card h3 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.lb-formula-card .fl-proof-math {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.lb-regime-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #1d4ed8;
+  letter-spacing: 0.02em;
+}
+
+.lb-card-copy {
+  margin: 0;
+  font-size: 12.6px;
+  line-height: 1.52;
+  color: #334155;
+}
+
+.lb-subst-cell {
+  font-size: 12px;
+  color: #1e293b;
+  white-space: nowrap;
+}
+
+.lb-calc-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(0, 1.35fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.lb-calc-controls {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lb-input-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.lb-calc-controls input,
+.lb-calc-controls select {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 13px;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.lb-calc-result-box {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rv-pipeline-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.rv-stage-card {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rv-stage-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  color: #047857;
+}
+
+.rv-stage-card h4 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.rv-stage-card p {
+  margin: 0;
+  font-size: 12.4px;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.rv-rank-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  white-space: nowrap;
+}
+
+#rv-impact-table th,
+#rv-impact-table td {
+  padding: 9px 8px;
+  font-size: 12.5px;
+}
+
+@media (max-width: 1100px) {
+  .lb-regime-grid,
+  .rv-pipeline-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lb-calc-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  #tab-bap-lb-formula .metrics-strip,
+  #tab-bap-reevo-contrib .metrics-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lb-regime-grid,
+  .rv-pipeline-grid {
+    grid-template-columns: 1fr;
+  }
+}
 

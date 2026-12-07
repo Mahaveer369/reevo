@@ -4,7 +4,7 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node --check server.js && node --check lib/terminal_ops_engine.js && node --check lib/port_feeds.js && node --check lib/enterprise_security.js && node --check lib/exact_cbap_milp.js && node --check static/app.js && node --check static/terminal_ops.js && node --check static/milp_workbench.js",
-    "lint": "node --check server.js && node --check lib/terminal_ops_engine.js && node --check lib/port_feeds.js && node --check lib/enterprise_security.js && node --check lib/exact_cbap_milp.js && node --check static/app.js && node --check static/terminal_ops.js && node --check static/milp_workbench.js"
+    "build": "node --check server.js && node --check lib/terminal_ops_engine.js && node --check lib/port_feeds.js && node --check lib/enterprise_security.js && node --check lib/exact_cbap_milp.js && node --check static/app.js && node --check static/terminal_ops.js && node --check static/milp_workbench.js && node --check static/bap_mindmap_data.js && node --check static/mindmap_workbench.js && node --check static/feasibility_audit_engine.js && node --check static/feasibility_workbench.js && node --check static/lb_formula_workbench.js && node --check static/reevo_contribution_workbench.js",
+    "lint": "node --check server.js && node --check lib/terminal_ops_engine.js && node --check lib/port_feeds.js && node --check lib/enterprise_security.js && node --check lib/exact_cbap_milp.js && node --check static/app.js && node --check static/terminal_ops.js && node --check static/milp_workbench.js && node --check static/bap_mindmap_data.js && node --check static/mindmap_workbench.js && node --check static/feasibility_audit_engine.js && node --check static/feasibility_workbench.js && node --check static/lb_formula_workbench.js && node --check static/reevo_contribution_workbench.js"
   }
 }
