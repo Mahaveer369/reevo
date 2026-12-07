@@ -166,7 +166,44 @@ Beyond the 6 academic papers, this workbench includes a **zero-dependency Node.j
 
 ## 7. Quickstart, Local Reproduction, Unseen-Dataset Proof & Cloud Run Deployment
 
-Anyone (professors, PhD reviewers, or terminal engineers) can clone this repository and reproduce every single result live from scratch with **zero external `pip`/`npm` packages** and **zero API keys**:
+### Conda Environment & Package Setup (Fresh Clone)
+
+Create a dedicated Conda environment with **Python 3.11** and **Node.js 20**, then install the Python dependencies (`pyproject.toml` + `gurobipy` + `matplotlib`). No `npm install` is needed because `server.js` has zero external npm dependencies.
+
+```bash
+# 1. Create & activate fresh Conda environment
+conda create -n bap-reevo -c conda-forge python=3.11 nodejs=20 -y
+conda activate bap-reevo
+
+# 2. Install project Python packages + Gurobi MILP solver & Matplotlib plotting
+pip install -e .
+pip install gurobipy matplotlib
+
+# Optional (only needed for legacy TSP-ACO or litellm LLM calls in reevo.py):
+pip install torch scikit-learn litellm
+```
+
+Verify installation and launch:
+
+```bash
+# Node automated tests (22/22)
+node --test tests/feasibility_audit.test.mjs tests/bap_mindmap.test.mjs tests/exact_cbap_milp.test.mjs tests/terminal_ops.test.mjs
+
+# Python BAP unit tests (5/5)
+python -m unittest discover -s problems/berth_allocation/tests -v
+
+# Exact Gurobi MILP on chen26_table10 (Z* = 130.90)
+python problems/berth_allocation/gurobi_cbap_milp.py --n 10 --T 48 --write-lp
+
+# Start Web Workbench (Tabs 1-12) on http://localhost:3000
+npm start
+```
+
+> **Gurobi License Note:** `pip install gurobipy` includes a free size-limited license (up to 2,000 variables/constraints), which solves `chen26_table10` (`N=10`, 210 vars, 460 constrs) immediately out of the box. For larger instances, activate a free Gurobi Academic license via `grbgetkey`.
+
+### Local Reproduction & Benchmark Commands
+
+Anyone (professors, PhD reviewers, or terminal engineers) can clone this repository and reproduce every single result live from scratch with **zero API keys**:
 
 ```bash
 # 0. Clone repository
